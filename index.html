@@ -227,6 +227,9 @@ body.xr .log{bottom:calc(214px + env(safe-area-inset-bottom))!important}
 .sao{font:700 9.5px "Noto Sans KR",sans-serif;padding:1px 7px;border-radius:6px;border:1px solid #5e4a2b;background:#2a2016;color:#9a8a6a;cursor:pointer}.sao.on{background:linear-gradient(#3e6a2a,#24421a);border-color:#7ac05a;color:#d8ffc0}
 body.xr .log{bottom:calc(196px + env(safe-area-inset-bottom))!important}
 .tgl .hd .tgx{margin-left:6px!important;padding:0 6px;border-radius:6px;background:#3a2c1a;border:1px solid #6b5631;color:#f3d77a!important;font-size:9.5px}
+.nkT{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px auto 4px;width:min(260px,80vw)}.nkT label{font-size:12px;color:#c9a86a;font-weight:700;letter-spacing:.05em}
+.nkT input{width:100%;box-sizing:border-box;text-align:center;font:700 16px "Noto Sans KR",sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid #8a6a3a;background:rgba(20,14,9,.85);color:#ffe9b8;outline:none}.nkT input:focus{border-color:#ffd34a;box-shadow:0 0 0 3px rgba(255,211,74,.2)}.nkT input::placeholder{color:#7a6a50;font-weight:400;font-size:13px}
+.nkT input.err{border-color:#ff5a3a;animation:nkS .3s 2}@keyframes nkS{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .mask{z-index:40!important}
 </style></head><body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -278,7 +281,7 @@ body.xr .log{bottom:calc(196px + env(safe-area-inset-bottom))!important}
    </div>
   </div>
 </div>
-<div class="title" id="ttl"><div class="logo">픽셀 히어로즈</div><div class="sub">잃어버린 빛의 대륙</div><div class="who" id="who"></div><button class="start" id="go" type="button">모험 시작</button><button class="sb" id="goApp" type="button" style="display:none;margin:10px auto 0;padding:9px 18px;font-size:14px;border-color:#7ac0f0;color:#cfeaff">📲 앱으로 설치하기</button><p class="hint">화면을 눌러 이동 · 몬스터를 눌러 공격<br>PC: WASD 이동 · Space 공격 · Q 강타 · E 치유</p></div>
+<div class="title" id="ttl"><div class="logo">픽셀 히어로즈</div><div class="sub">잃어버린 빛의 대륙</div><div class="who" id="who"></div><div class="nkT"><label for="nkT">닉네임</label><input id="nkT" maxlength="10" placeholder="닉네임 입력 (최대 10자)" autocomplete="off"></div><button class="start" id="go" type="button">모험 시작</button><button class="sb" id="goApp" type="button" style="display:none;margin:10px auto 0;padding:9px 18px;font-size:14px;border-color:#7ac0f0;color:#cfeaff">📲 앱으로 설치하기</button><p class="hint">화면을 눌러 이동 · 몬스터를 눌러 공격<br>PC: WASD 이동 · Space 공격 · Q 강타 · E 치유</p></div>
 <div class="mask" id="mask"><div class="pan" role="dialog" aria-modal="true"><div class="ph"><h2 id="pt"></h2><button class="x" id="px" type="button" aria-label="닫기">✕</button></div><div class="pb" id="pbd"></div></div></div>
 <script>
 {
@@ -1427,7 +1430,8 @@ function ambient(dt){const AZ=Z.as!=null?Z.as:P.zone;if(!GX)return;const cam=cam
 const PF={n:0,t:0,hi:0};function loop(){const t=now();PB=0;GX=P&&P.gfx&&!LQ?1:0;{const fd=t-lt;PF.n++;PF.t+=fd;if(PF.t>2500){const fps=PF.n*1000/PF.t;PF.n=0;PF.t=0;const cap=Math.min(2,devicePixelRatio||1),curq=QDPR||cap;if(fps<47&&curq>1){QDPR=Math.max(1,curq-.25);rs();PF.hi=0}else if(fps<42&&curq<=1&&!LQ){if(++LQn>=2){LQ=true;LQn=0;pts=[]}}else if(LQ&&fps>57){if(++LQn>=3){LQ=false;LQn=0}}else if(fps>58.5&&curq<cap){if(++PF.hi>=3){QDPR=Math.min(cap,curq+.25);rs();PF.hi=0}}else PF.hi=0;window.__fps=fps;window.__q=QDPR||cap}}let dt=Math.min(.05,(t-lt)/1000);lt=t;updCam(Math.min(.05,dt));if(hstop>0){hstop-=dt;dt=dt*.08}if(!$('ttl').classList.contains('hide')){}else upd(dt);if(SV.on){hudQ=false;GX=0}else{if(hudQ)hudNow();draw()}requestAnimationFrame(loop)}
 enter(P.zone||0);hud();
 if(P.kills===0){log('픽셀 히어로즈에 온 걸 환영한다, 모험가!','#ffe08a');log('상인에게 물약을 사고 차원의 돌로 바람 초원에 가자','#ffe08a')}else log('다시 돌아왔군, 모험가. Lv '+P.lv,'#ffe08a');
-$('who').textContent=P.kills?('Lv '+P.lv+' '+(P.nick||'모험가')+' · '+ZONES[P.zone||0].n):'새로운 모험가';$('go').textContent=P.kills?'이어하기':'모험 시작';$('go').onclick=()=>{$('ttl').classList.add('hide');sessMark(true);if(!$('go').ev){$('go').ev=1;gasEv('start')}if(P.snd)ac();setTimeout(()=>sfx('tp'),50);if(!P.cls&&!P.kills)openCls(true);else if(!offlineCheck()&&(!P.att||P.att.d!==today()))openRw('att')};
+$('who').textContent=P.kills?('Lv '+P.lv+' '+(P.nick||'모험가')+' · '+ZONES[P.zone||0].n):'새로운 모험가';$('go').textContent=P.kills?'이어하기':'모험 시작';{const ni=$('nkT');if(ni){ni.value=P.nick||'';['pointerdown','touchstart','mousedown','keydown'].forEach(ev=>ni.addEventListener(ev,e=>e.stopPropagation()));ni.addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()})}}
+$('go').onclick=()=>{const ni=$('nkT'),nv=ni?ni.value.trim().replace(/[<>]/g,'').slice(0,10):'';if(ni&&!nv&&!P.nick&&!P.kills){ni.focus();ni.classList.add('err');setTimeout(()=>ni.classList.remove('err'),600);return}if(nv&&nv!==P.nick){P.nick=nv;P.ts=Date.now();save();try{rankSave()}catch(e){}}if(ni)ni.blur();$('ttl').classList.add('hide');hud();sessMark(true);if(!$('go').ev){$('go').ev=1;gasEv('start')}if(P.snd)ac();setTimeout(()=>sfx('tp'),50);if(!P.cls&&!P.kills)openCls(true);else if(!offlineCheck()&&(!P.att||P.att.d!==today()))openRw('att')};
 requestAnimationFrame(loop);
 }
 </script></body></html>
