@@ -294,7 +294,7 @@ function rs(){ZS=zsGet();const iw=innerWidth,ih=innerHeight;DPR=Math.min(QDPR||2
 addEventListener('resize',rs);rs();
 const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),CL=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const T=32,now=()=>performance.now();
-const INVMAX=300,BUILD='b63';
+const INVMAX=300,BUILD='b64';
 const RAR=[{n:'일반',c:'#e8e2d4'},{n:'고급',c:'#6fdc76'},{n:'희귀',c:'#5ab0ff'},{n:'영웅',c:'#cf8cff'},{n:'전설',c:'#ffa53a'},{n:'신화',c:'#ff4a7a'}];
 const BASE={
  t10w:{n:'태고의 대검',s:'w',t:10,atk:85,p:800000},t10a:{n:'태고의 갑주',s:'a',t:10,ac:48,p:800000},t10h:{n:'태고의 투구',s:'h',t:10,ac:25,p:736000},t10n:{n:'태고의 목걸이',s:'n',t:10,hp:650,ac:15,str:10,p:800000},t10e:{n:'태고의 귀걸이',s:'e',t:10,cr:19,atk:10,p:800000},t10r:{n:'태고의 반지',s:'r',t:10,atk:24,dex:8,p:800000},t11w:{n:'망령왕의 대검',s:'w',t:11,atk:105,p:1200000},t11a:{n:'망령왕의 갑주',s:'a',t:11,ac:57,p:1200000},t11h:{n:'망령왕의 투구',s:'h',t:11,ac:30,p:1104000},t11n:{n:'망령왕의 목걸이',s:'n',t:11,hp:800,ac:17,str:11,p:1200000},t11e:{n:'망령왕의 귀걸이',s:'e',t:11,cr:21,atk:12,p:1200000},t11r:{n:'망령왕의 반지',s:'r',t:11,atk:29,dex:9,p:1200000},t12w:{n:'성좌의 대검',s:'w',t:12,atk:128,p:1800000},t12a:{n:'성좌의 갑주',s:'a',t:12,ac:67,p:1800000},t12h:{n:'성좌의 투구',s:'h',t:12,ac:35,p:1656000},t12n:{n:'성좌의 목걸이',s:'n',t:12,hp:970,ac:19,str:12,p:1800000},t12e:{n:'성좌의 귀걸이',s:'e',t:12,cr:23,atk:14,p:1800000},t12r:{n:'성좌의 반지',s:'r',t:12,atk:34,dex:10,p:1800000},t13w:{n:'마신의 대검',s:'w',t:13,atk:155,p:2600000},t13a:{n:'마신의 갑주',s:'a',t:13,ac:78,p:2600000},t13h:{n:'마신의 투구',s:'h',t:13,ac:41,p:2392000},t13n:{n:'마신의 목걸이',s:'n',t:13,hp:1160,ac:21,str:13,p:2600000},t13e:{n:'마신의 귀걸이',s:'e',t:13,cr:25,atk:16,p:2600000},t13r:{n:'마신의 반지',s:'r',t:13,atk:40,dex:11,p:2600000},t14w:{n:'종말의 대검',s:'w',t:14,atk:185,p:3600000},t14a:{n:'종말의 갑주',s:'a',t:14,ac:90,p:3600000},t14h:{n:'종말의 투구',s:'h',t:14,ac:48,p:3312000},t14n:{n:'종말의 목걸이',s:'n',t:14,hp:1380,ac:23,str:14,p:3600000},t14e:{n:'종말의 귀걸이',s:'e',t:14,cr:27,atk:18,p:3600000},t14r:{n:'종말의 반지',s:'r',t:14,atk:47,dex:12,p:3600000},
@@ -449,7 +449,7 @@ ZX.forEach((z,zi)=>{const ks=[],step=(z.hi-z.lo)/3;z.m.forEach((m,j)=>{const k='
  const bk='zxb'+zi,bl=z.hi+6;MOB[bk]={n:z.b[0],sh:z.b[1],c:z.b[2],lv:bl,sz:z.b[1]==='dragon'?58:48,boss:1,u:[],raid:2,po:z.b[1]==='dragon'?{W:'#ffffff',b:z.ic}:undefined};
  ZONES.push({n:z.n,rec:'Lv '+z.lo+'~'+z.hi,lo:z.lo,hi:z.hi,w:56,h:56,g:z.g,d:'x',as:z.as,mobs:ks,boss:bk,t:Math.min(14,10+Math.floor(zi/3)),ic:z.ic})})})();
 const NPC=[{n:'상인 마르타',k:'shop',x:9*T,y:8.6*T,c:'#a8562e'},{n:'여관 주인 벤',k:'inn',x:17*T,y:8.6*T,c:'#3e6aa8'},{n:'차원의 돌',k:'portal',x:13*T,y:14*T,c:'#7fd0ff'}];
-const need=l=>Math.round(40*Math.pow(l,2.1)*(l>300?1+(l-300)/40:1));
+const need=l=>Math.round(80*Math.pow(l,2.1)*(l>300?1+(l-300)/40:1));
 const def=()=>({lv:1,exp:0,hp:120,mp:24,str:12,dex:12,con:12,pts:0,gold:120,inv:[],eq:{w:{k:'dag',r:0,e:0,b:{}},a:{k:'lea',r:0,e:0,b:{}},h:null,r:null},c:{p1:10,p2:0,p3:0,sw:0,sa:0,bs:0},zone:0,auto:false,ap:true,bossT:{},kills:0});
 function fix(p){if(!p||!p.eq)p=def();if(p.gfx==null)p.gfx=1;if(p.snd==null)p.snd=1;p.c=Object.assign({p1:0,p2:0,p3:0,m1:0,m2:0,sw:0,sa:0,bs:0,gs:0},p.c);p.bossT=p.bossT||{};if(!p.pa){p.pa=p.pets&&p.pet!=null&&p.pet>=0&&p.pets[p.pet]?[p.pet]:[]}return p}
 let P;try{P=JSON.parse(localStorage.getItem('ether_saga_v1'))}catch(e){}
