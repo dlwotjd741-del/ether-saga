@@ -218,6 +218,14 @@ body.xr .log{bottom:calc(214px + env(safe-area-inset-bottom))!important}
 .tgl i{height:4px!important;margin-top:3px!important}.tgl i b{transition:width .2s}.tgl button.bs{border-color:#c050ff;color:#e8c8ff}
 @media (max-width:380px){.tgl{width:min(124px,36vw)!important}.qrw{display:none}}
 @media (max-width:560px){.ggbB{left:calc(50% + 34px)!important;font-size:12px!important;padding:6px 11px!important;max-width:calc(100vw - 210px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ggbB small{font-size:10px}.bsB+.ggbB{top:calc(max(10px,env(safe-area-inset-top)) + 158px)!important}}
+.skpg{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:calc(var(--sz,48px)*3 + 34px);box-sizing:border-box;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 0 9px}.skpg::-webkit-scrollbar{display:none}
+.skp{flex:0 0 100%;box-sizing:border-box;padding:0 6px;scroll-snap-align:start;display:grid;grid-template-columns:repeat(3,calc(var(--sz,48px) + 3px));gap:7px;justify-content:end;align-content:end}
+.skw .skp .sk{box-sizing:border-box;width:calc(var(--sz,48px) + 3px)!important;height:calc(var(--sz,48px) + 3px)!important;min-height:0;font-size:9.5px!important}.skw .skp .sk .ic{font-size:17px!important}
+.skdots{display:flex;gap:5px;justify-content:center;width:calc(var(--sz,48px)*3 + 34px);margin:-6px 0 2px}.skdots i{width:7px;height:7px;border-radius:4px;background:#4a3a24;border:1px solid #6b5631;cursor:pointer;transition:width .2s}.skdots i.on{width:18px;background:var(--gold)}
+.skw .skr .sk:not(.atk){width:46px!important;height:46px!important}
+@media(max-width:400px){.skw{--sz:44px}}
+.sao{font:700 9.5px "Noto Sans KR",sans-serif;padding:1px 7px;border-radius:6px;border:1px solid #5e4a2b;background:#2a2016;color:#9a8a6a;cursor:pointer}.sao.on{background:linear-gradient(#3e6a2a,#24421a);border-color:#7ac05a;color:#d8ffc0}
+body.xr .log{bottom:calc(196px + env(safe-area-inset-bottom))!important}
 .mask{z-index:40!important}
 </style></head><body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -258,20 +266,13 @@ body.xr .log{bottom:calc(214px + env(safe-area-inset-bottom))!important}
 <div class="bot">
   <div class="autos"><button class="tog" id="bSS" type="button" title="화면보호기 (자동 절전)"><i></i>보호기</button><button class="tog" id="bSave" type="button" style="justify-content:center" title="지금 절전 모드">🌙 절전</button><button class="tog" id="bPg" type="button" style="display:none;justify-content:center;border-color:#c9a040;color:#ffe08a">⇄ 스킬 1/2</button><button class="tog" id="bAuto" type="button"><i></i>자동사냥</button><button class="tog" id="bAP" type="button"><i></i>자동물약</button></div>
   <div class="skw">
-   <div class="skr" id="skx">
-    <button class="btn sk" id="bX0" type="button" style="display:none"><span class="cd"></span></button><button class="btn sk" id="bX1" type="button" style="display:none"><span class="cd"></span></button><button class="btn sk" id="bX2" type="button" style="display:none"><span class="cd"></span></button><button class="btn sk" id="bX3" type="button" style="display:none"><span class="cd"></span></button>
+   <div class="skpg" id="skpg">
+    <div class="skp"><button class="btn sk" id="bQ" type="button"><span class="ic">💥</span>강타<span class="cd"></span></button><button class="btn sk" id="bF" type="button"><span class="ic">🌀</span>기술<span class="cd"></span></button><button class="btn sk" id="bR" type="button"><span class="ic">⭐</span>궁극<span class="cd"></span></button><button class="btn sk" id="bE" type="button"><span class="ic">✨</span>치유<span class="cd"></span><em>15</em></button><button class="btn sk" id="bS" type="button" style="display:none"><span class="ic">💨</span>돌진<span class="cd"></span></button><button class="btn sk" id="bJ" type="button" style="display:none;border-color:#c9a040;box-shadow:0 0 10px rgba(255,210,90,.45)"><span class="ic">🔆</span>전직<span class="cd"></span></button></div>
+    <div class="skp" id="skp2"><button class="btn sk" id="bX0" type="button" style="display:none"><span class="cd"></span></button><button class="btn sk" id="bX1" type="button" style="display:none"><span class="cd"></span></button><button class="btn sk" id="bX2" type="button" style="display:none"><span class="cd"></span></button><button class="btn sk" id="bX3" type="button" style="display:none"><span class="cd"></span></button></div>
    </div>
+   <div class="skdots" id="skdots"><i data-pg="0" class="on"></i><i data-pg="1"></i></div>
    <div class="skr">
-    <button class="btn sk" id="bJ" type="button" style="display:none;border-color:#c9a040;box-shadow:0 0 10px rgba(255,210,90,.45)"><span class="ic">🔆</span>전직<span class="cd"></span></button>
-    <button class="btn sk" id="bS" type="button" style="display:none"><span class="ic">💨</span>돌진<span class="cd"></span></button>
-    <button class="btn sk" id="bR" type="button"><span class="ic">⭐</span>궁극<span class="cd"></span></button>
-    <button class="btn sk" id="bF" type="button"><span class="ic">🌀</span>기술<span class="cd"></span></button>
-    <button class="btn sk" id="bE" type="button"><span class="ic">✨</span>치유<span class="cd"></span><em>15</em></button>
-   </div>
-   <div class="skr">
-    <button class="btn sk" id="bPot" type="button"><span class="ic">🍷</span>HP<small id="pc">0</small></button>
-    <button class="btn sk" id="bMp" type="button"><span class="ic">🧴</span>MP<small id="mc">0</small></button>
-    <button class="btn sk" id="bQ" type="button"><span class="ic">💥</span>강타<span class="cd"></span></button>
+    <button class="btn sk" id="bPot" type="button"><span class="ic">🍷</span>HP<small id="pc">0</small></button><button class="btn sk" id="bMp" type="button"><span class="ic">🧴</span>MP<small id="mc">0</small></button>
     <button class="btn sk atk" id="bA" type="button"><span class="ic">🗡️</span>공격</button>
    </div>
   </div>
@@ -329,6 +330,7 @@ const EXS={kn:[{n:'대지 강타',s:'강타',ic:'🪓',lv:25,mp:20,cd:10000,t:'a
 const EX=()=>EXS[P.cls||'kn'];const xon=k=>(pl.xb||{})[k]>now();
 const PAS={pa:{n:'근력 단련',ic:'💪',d:l=>'공격력 +'+(l*1.5).toFixed(1)+'%'},pb:{n:'강철 피부',ic:'🪨',d:l=>'최대 HP +'+(l*2.5).toFixed(1)+'% · 방어 +'+(l*1.5).toFixed(1)+'%'},pc:{n:'날카로운 감각',ic:'👁️',d:l=>'치명타 +'+(l*.6).toFixed(1)+'%'}};
 const psv=k=>(P.sk||{})[k]||0;
+const ao=k=>!(P.ao&&P.ao[k]===0);
 function sm(k){return 1+((P.sk||{})[k]||0)*.08}
 function cdm(k){return 1-((P.sk||{})[k]||0)*.03}
 function spTot(){return Math.max(0,P.lv-9)+(P.job2?5:0)}
@@ -718,7 +720,7 @@ const TXC=new Map();function txtSpr(t,c,big){const key=t+'|'+c+'|'+(big?1:0);let
 const ftx=(x,y,t,c,big)=>{if(txt.length>28)txt.splice(0,txt.length-28);txt.push({x,y,t,c,big,a:0})};
 function hud(){hudQ=true}
 function hudNow(){hudQ=false;SFn=-1;const s=S();P.hp=Math.min(P.hp,s.mhp);P.mp=Math.min(P.mp,s.mmp);
- {const c=C();if(hud.q!==c){hud.q=c;for(const [id,k] of [['bQ','q'],['bF','f'],['bR','r']])$(id).innerHTML=`<span class="ic">${c[k].ic}</span>${c[k].n}<span class="cd"></span><em>${c[k].mp}</em>`}}{const ex=EX(),nx=ex.filter(d=>P.lv>=d.lv).length,pg=nx?(P.pg||0):0,key=P.cls+'|'+nx+'|'+pg+'|'+(P.job2?1:0)+'|'+(P.lv>=15?1:0);if(hud.xp!==key){hud.xp=key;hud.s3=null;hud.j=null;$('bPg').style.display=nx?'':'none';$('bPg').textContent='⇄ 스킬 '+(pg+1)+'/2';ex.forEach((d,i)=>{const b=$('bX'+i);b.style.display=P.lv>=d.lv?'':'none';b.innerHTML=`<span class="ic">${d.ic}</span>${d.s}<span class="cd"></span><em>${d.mp}</em>`});$('bPg').style.display='none';document.body.classList.toggle('xr',nx>0)}}
+ {const c=C();if(hud.q!==c){hud.q=c;for(const [id,k] of [['bQ','q'],['bF','f'],['bR','r']])$(id).innerHTML=`<span class="ic">${c[k].ic}</span>${c[k].n}<span class="cd"></span><em>${c[k].mp}</em>`}}{const ex=EX(),nx=ex.filter(d=>P.lv>=d.lv).length,pg=nx?(P.pg||0):0,key=P.cls+'|'+nx+'|'+pg+'|'+(P.job2?1:0)+'|'+(P.lv>=15?1:0);if(hud.xp!==key){hud.xp=key;hud.s3=null;hud.j=null;$('bPg').style.display=nx?'':'none';$('bPg').textContent='⇄ 스킬 '+(pg+1)+'/2';ex.forEach((d,i)=>{const b=$('bX'+i);b.style.display=P.lv>=d.lv?'':'none';b.innerHTML=`<span class="ic">${d.ic}</span>${d.s}<span class="cd"></span><em>${d.mp}</em>`});$('bPg').style.display='none';document.body.classList.toggle('xr',nx>0);$('skp2').style.display=nx?'':'none';$('skdots').style.display=nx?'':'none';if(!nx)$('skpg').scrollLeft=0}}
  {const pgB=0;const sk3=P.lv>=15&&!pgB?P.cls||'kn':'';if(hud.s3!==sk3){hud.s3=sk3;const b=$('bS');b.style.display=sk3?'':'none';if(sk3){const d=S3();b.innerHTML=`<span class="ic">${d.ic}</span>${d.n}<span class="cd"></span><em>${d.mp}</em>`}}}{const jk=P.job2?P.cls:'';if(hud.j!==jk){hud.j=jk;const b=$('bJ');b.style.display=jk?'':'none';if(jk){const d=JS();b.innerHTML=`<span class="ic">${d.ic}</span>${d.s}<span class="cd"></span><em>${d.mp}</em>`}}}$('lv').textContent='Lv '+P.lv;{const ta=P.title&&ACH.find(a=>a.id===P.title);$('nm').textContent=P.nick||'모험가';$('tt2').textContent=ta?'👑 '+ta.n:''}qhud();$('gd').textContent=P.gold.toLocaleString()+' G';$('bfs').textContent=Object.keys(BUFS).filter(bfOn).map(k=>BUFS[k].ic).join('');{const v=cpOf(s);$('cp').textContent=v.toLocaleString();if(hud.cp!=null&&v!==hud.cp){const d=$('cpd');d.textContent=(v>hud.cp?'+':'')+(v-hud.cp).toLocaleString();d.className='';void d.offsetWidth;d.className=v>hud.cp?'up':'dn'}hud.cp=v;P.cp=v}
  const bar=(id,v,m,t)=>{const e=$(id);e.firstChild.style.width=CL(v/m*100,0,100)+'%';e.lastChild.textContent=t};
  bar('hpb',P.hp,s.mhp,Math.ceil(P.hp)+' / '+s.mhp);bar('mpb',P.mp,s.mmp,Math.floor(P.mp)+' / '+s.mmp);bar('exb',P.exp,need(P.lv),'');
@@ -858,7 +860,7 @@ function atkBtn(){if(Z.safe)return;const m=nearest(400);if(m){pl.tg=m;pl.mv=null
 /* input */
 const keys={};
 addEventListener('keydown',e=>{if(!$('ttl').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('go').click()}return}if($('mask').classList.contains('show')){if(e.key==='Escape')closeP();return}const k=e.key.toLowerCase();keys[k]=1;
- if(k===' '){e.preventDefault();atkBtn()}else if(k==='q')skQ();else if(k==='e')skE();else if(k==='f')skF();else if(k==='r')skR();else if(k==='g')skJ();else if(k==='t')skS();else if(k>='3'&&k<='6')skX(+k-3);else if(k==='tab'){e.preventDefault();P.pg=P.pg?0:1;hud.xp=null;hud()}else if(k==='1')usePot();else if(k==='2')useMp();else if(k==='i')openInv();else if(k==='c')openSt();else if(k==='m')openMap();else if(k==='z'){P.auto=!P.auto;hud()}});
+ if(k===' '){e.preventDefault();atkBtn()}else if(k==='q')skQ();else if(k==='e')skE();else if(k==='f')skF();else if(k==='r')skR();else if(k==='g')skJ();else if(k==='t')skS();else if(k>='3'&&k<='6')skX(+k-3);else if(k==='tab'){e.preventDefault();window.skGo&&skGo(P.pg?0:1)}else if(k==='1')usePot();else if(k==='2')useMp();else if(k==='i')openInv();else if(k==='c')openSt();else if(k==='m')openMap();else if(k==='z'){P.auto=!P.auto;hud()}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 let pdn=false;
 function toWorld(e){const cam=camPos();return{x:e.clientX/ZS+cam.x,y:e.clientY/ZS+cam.y}}
@@ -871,6 +873,7 @@ cv.addEventListener('pointerdown',e=>{pdn=true;cv.setPointerCapture(e.pointerId)
 cv.addEventListener('pointermove',e=>{if(pdn&&!pl.tg&&!pl.npc)tap(e,false)});
 cv.addEventListener('pointerup',()=>pdn=false);cv.addEventListener('pointercancel',()=>pdn=false);
 const on=(id,f)=>$(id).addEventListener('click',f);
+{const pg=$('skpg'),dots=$('skdots');const setD=()=>{const n=Math.round(pg.scrollLeft/Math.max(1,pg.clientWidth));dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===n));P.pg=n};pg.addEventListener('scroll',()=>{clearTimeout(pg._t);pg._t=setTimeout(setD,80)},{passive:true});const go=n=>pg.scrollTo({left:n*pg.clientWidth,behavior:'smooth'});dots.addEventListener('click',e=>{const d=e.target.closest('[data-pg]');if(d){e.stopPropagation();go(+d.dataset.pg)}});pg.addEventListener('wheel',e=>{if($('skp2').offsetWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();go(e.deltaY>0?1:0)}},{passive:false});window.skGo=go;['pointerdown','touchstart','mousedown'].forEach(ev=>{pg.addEventListener(ev,e=>e.stopPropagation(),{passive:true});dots.addEventListener(ev,e=>e.stopPropagation(),{passive:true})})}
 on('bA',atkBtn);on('bQ',skQ);on('bE',skE);on('bF',skF);on('bR',skR);on('bJ',skJ);for(let i=0;i<4;i++)on('bX'+i,()=>skX(i));on('bPg',()=>{P.pg=P.pg?0:1;hud.xp=null;hud();save()});on('bS',skS);on('bPot',usePot);on('bMp',useMp);on('bAuto',()=>{P.auto=!P.auto;pl.qzSkip=null;if(!P.auto)P.qonly=0;if(P.auto&&P.as!==0)log('자동사냥 중 강타·치유도 알아서 쓴다 (능력치 창에서 끄기)','#9fd0ff');if(P.auto&&Z.safe)log('사냥터로 이동하면 자동사냥이 시작된다','#ffe08a');hud()});on('bAP',()=>{P.ap=!P.ap;hud()});
 on('bInv',()=>openInv());on('bMap',()=>openMap());on('bRk',()=>openRank());on('bPet',()=>openPet());on('bSk',()=>openSk());on('bRw',()=>openRw());on('bDg',()=>openDg());on('bApp',()=>openApp());$('bSave').onclick=e=>{e.stopPropagation();saveOn(false)};$('bSS').onclick=e=>{e.stopPropagation();const c=P.ss==null?3:P.ss;if(c>0){P.ssPrev=c;P.ss=0;log('화면보호기 꺼짐','#aaa')}else{P.ss=P.ssPrev||3;log('화면보호기 켜짐 · '+P.ss+'분 동안 조작이 없으면 절전','#ffe08a')}SV.last=Date.now();save();hud()};on('bAdm',()=>openAdmin());$('goApp').onclick=e=>{e.stopPropagation();openApp()};setTimeout(instUI,0);$('hudBox').addEventListener('click',e=>{e.stopPropagation();openSt()});['pointerdown','touchstart','mousedown'].forEach(ev=>$('hudBox').addEventListener(ev,e=>e.stopPropagation()));
 $('bsB').onclick=e=>{e.stopPropagation();const bm=mobs.find(o=>o.boss);if(!bm)return;P.qonly=0;pl.tg=bm;pl.mv=null;sfx('ok');log('👑 '+MOB[bm.k].n+'에게 돌격!','#ff9a7a')};
@@ -1044,9 +1047,9 @@ function skAuto(){P.sk=P.sk||{};const pr=['x3','j','r','x2','x1','x0','q','f','s
 function openSk(){const sk=P.sk||{},left=spLeft(),pips=(lv,c)=>`<div class="pips">${Array.from({length:10},(_,i)=>`<i style="${i<lv?'background:'+c:''}"></i>`).join('')}</div>`;
  const btns=(k,lv,lk)=>`<div class="skb"><button class="sb g" data-sp="${k}" data-n="1" type="button" ${left>0&&lv<10&&!lk?'':'disabled'}>+1</button><button class="sb" data-sp="${k}" data-n="10" type="button" ${left>0&&lv<10&&!lk?'':'disabled'}>MAX</button></div>`;
  const card=k=>{const d=skInfo(k),lv=sk[k]||0,lk=skLock(k),cd=(d.cd||0)*(1-lv*.03)/1000,ncd=(d.cd||0)*(1-(lv+1)*.03)/1000;
-  return `<div class="skc ${lk?'lk':''}"><div class="ski">${d.ic}<kbd>${SKKEY[k]}</kbd></div><div class="skm"><div class="skn">${d.n}<em>${SKN[k].replace(/ \(Lv \d+\)/,'')}</em><span>Lv ${lv}<small>/10</small></span></div><div class="skd">${esc(d.d||'')}</div><div class="skt"><span>💧 ${d.mp}</span><span>⏱ ${cd.toFixed(1)}초</span><span>${k==='e'?'💚 회복':'⚔ 위력'} +${lv*8}%</span></div>${pips(lv,'linear-gradient(#f0d06a,#b08a24)')}${lk?`<div class="sklk">🔒 Lv ${lk}${k==='j'?' · 2차 전직 후':''} 습득</div>`:lv<10?`<div class="skx">다음 Lv: 위력 +${(lv+1)*8}% · 쿨 ${ncd.toFixed(1)}초</div>`:'<div class="skx" style="color:#7dff8a">✔ 최대 레벨</div>'}</div>${btns(k,lv,lk)}</div>`};
+  return `<div class="skc ${lk?'lk':''}"><div class="ski">${d.ic}<kbd>${SKKEY[k]}</kbd></div><div class="skm"><div class="skn">${d.n}<em>${SKN[k].replace(/ \(Lv \d+\)/,'')}</em><span>Lv ${lv}<small>/10</small></span></div><div class="skd">${esc(d.d||'')}</div><div class="skt"><span>💧 ${d.mp}</span><span>⏱ ${cd.toFixed(1)}초</span><span>${k==='e'?'💚 회복':'⚔ 위력'} +${lv*8}%</span><button type="button" class="sao ${ao(k)?'on':''}" data-ao="${k}">자동 ${ao(k)?'ON':'OFF'}</button></div>${pips(lv,'linear-gradient(#f0d06a,#b08a24)')}${lk?`<div class="sklk">🔒 Lv ${lk}${k==='j'?' · 2차 전직 후':''} 습득</div>`:lv<10?`<div class="skx">다음 Lv: 위력 +${(lv+1)*8}% · 쿨 ${ncd.toFixed(1)}초</div>`:'<div class="skx" style="color:#7dff8a">✔ 최대 레벨</div>'}</div>${btns(k,lv,lk)}</div>`};
  const used=Object.values(sk).reduce((a,b)=>a+b,0),tabs=[['a','⚔ 액티브'],['p','🛡 패시브'],['j','⚜ 전직']];
- let h=`<div class="skh"><div><small>남은 포인트</small><b>${left}</b></div><div><small>사용</small><b style="color:#e9d9a8">${used}</b></div><button class="sb g" id="spa" type="button" ${left>0?'':'disabled'}>⚡ 자동 분배</button></div><p class="tip" style="margin:0 0 8px">Lv 10부터 레벨마다 1점${P.job2?' · 2차 전직 보너스 +5':''} · 스킬 1레벨당 위력 +8%, 쿨타임 -3%</p><div class="cdt">${tabs.map(([k,n])=>`<button class="sb ${skTab===k?'g':''}" data-st="${k}" type="button">${n}</button>`).join('')}</div>`;
+ let h=`<div class="skh"><div><small>남은 포인트</small><b>${left}</b></div><div><small>사용</small><b style="color:#e9d9a8">${used}</b></div><button class="sb g" id="spa" type="button" ${left>0?'':'disabled'}>⚡ 자동 분배</button></div><p class="tip" style="margin:0 0 8px">자동 ON/OFF: 자동사냥 때 그 스킬을 쓸지 정해 · Lv 10부터 레벨마다 1점${P.job2?' · 2차 전직 보너스 +5':''} · 스킬 1레벨당 위력 +8%, 쿨타임 -3%</p><div class="cdt">${tabs.map(([k,n])=>`<button class="sb ${skTab===k?'g':''}" data-st="${k}" type="button">${n}</button>`).join('')}</div>`;
  if(skTab==='a')h+=['q','f','r','e','s','x0','x1','x2','x3'].map(card).join('');
  else if(skTab==='p')h+=Object.entries(PAS).map(([k,d])=>{const lv=sk[k]||0;return `<div class="skc"><div class="ski">${d.ic}</div><div class="skm"><div class="skn">${d.n}<em>항상 적용</em><span>Lv ${lv}<small>/10</small></span></div><div class="skd" style="color:#9adf7a">${d.d(lv)}</div>${pips(lv,'linear-gradient(#8ad06a,#4a8a2a)')}${lv<10?`<div class="skx">다음 Lv: ${d.d(lv+1)}</div>`:'<div class="skx" style="color:#7dff8a">✔ 최대 레벨</div>'}</div>${btns(k,lv,0)}</div>`}).join('');
  else{const j=J2(),c2=CLS2[P.cls||'kn'];h+=`<div class="zn"><span style="font-size:32px;width:44px;text-align:center">${c2.ic}</span><div><b>${c2.n}</b><small>${c2.d}${j?'<br><b style="color:#7dff8a">✔ 전직 완료</b>':`<br>조건: Lv 30 · 30,000 G · 스킬 포인트 +5`}</small></div>${j?'':`<button class="sb g" id="j2b" type="button" ${P.lv>=30&&P.gold>=30000?'':'disabled'}>전직</button>`}</div>`+card('j')}
@@ -1054,6 +1057,7 @@ function openSk(){const sk=P.sk||{},left=spLeft(),pips=(lv,c)=>`<div class="pips
  const st=$('pbd')?$('pbd').scrollTop:0,same=cur==='sk';openP('스킬',h,'sk');if(same)$('pbd').scrollTop=st;
  $('pbd').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{skTab=b.dataset.st;cur='';openSk();$('pbd').scrollTop=0});
  $('pbd').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{P.sk=P.sk||{};const k=b.dataset.sp;let n=+b.dataset.n;while(n-->0&&spLeft()>0&&(P.sk[k]||0)<10)P.sk[k]=(P.sk[k]||0)+1;SFn=-1;sfx('coin');hud();save();openSk()});
+ $('pbd').querySelectorAll('[data-ao]').forEach(b=>b.onclick=()=>{P.ao=P.ao||{};const k=b.dataset.ao;if(ao(k))P.ao[k]=0;else delete P.ao[k];sfx('tp');save();openSk()});
  $('spa').onclick=()=>{const n=skAuto();if(n){SFn=-1;sfx('ok');log('⚡ 스킬 포인트 '+n+'점 자동 분배','#ffe08a');hud();save();openSk()}};
  const jb=$('j2b');if(jb)jb.onclick=()=>{if(P.lv<30||P.gold<30000)return;P.gold-=30000;P.job2=1;hud.q=null;sfx('lvl');fx.push({k:'lvl',x:pl.x,y:pl.y,t:0});addP(pl.x,pl.y-20,50,['#ffd34a','#fff','#c8a0ff'],{dx:20,up:-200,gr:0,l0:.6,l1:1.2,glow:1});ann(J2().ic+' '+J2().n+'(으)로 전직했다!');hud();save();openSk()};
  $('spr').onclick=()=>{if(P.gold<5000||!Object.values(P.sk||{}).some(v=>v))return;P.gold-=5000;P.sk={};hud();save();openSk()}}
@@ -1141,16 +1145,16 @@ function upd0(dt){tglT-=dt;if(tglT<=0){tglT=.25;renderTgl()}const t=now(),s=S(),
  else if(pl.mv){if(moveTo(pl.mv.x,pl.mv.y,sp,dt)){pl.mv=null;if(pl.npc){talk(pl.npc);pl.npc=null}}}
  {const k=1-Math.exp(-dt*14);pl.vx=(pl.vx||0)+(pl.dvx-(pl.vx||0))*k;pl.vy=(pl.vy||0)+(pl.dvy-(pl.vy||0))*k;pl.x+=pl.vx*dt;pl.y+=pl.vy*dt;const spd=Math.hypot(pl.vx,pl.vy);pl.mvg=spd>25;pl.anim+=spd*dt*.065}
  pl.x=CL(pl.x,16,Z.w*T-16);pl.y=CL(pl.y,24,Z.h*T-8);pl.sw=Math.max(0,pl.sw-dt*3.6);if(pl.sw>0){if(!pl.swOn){pl.swOn=1;pl.cmb=(pl.cmb||0)^1}const p2=1-pl.sw,a0=pl.cmb?2.4:-1.9,a1=pl.cmb?-1.0:2.0;if(p2<.3){const k=p2/.3,e=1-(1-k)**2;pl.ang=1+(a0-1)*e}else{const k=(p2-.3)/.7,e=1-(1-k)**4;pl.ang=a0+(a1-a0)*e}}else{pl.swOn=0;pl.ang=(pl.ang==null?1:pl.ang)+(1-(pl.ang==null?1:pl.ang))*(1-Math.exp(-dt*8))}
- if(P.auto&&P.as!==0&&!Z.safe){if(P.hp<s.mhp*.5&&P.mp>=15&&pl.ecd<=0)skE();else if(pl.tg&&pl.qcd<=0&&P.mp>=C().q.mp+(P.hp<s.mhp*.75?15:0)){const m=pl.tg;if(P.mp>=C().q.mp&&Math.hypot(m.x-pl.x,m.y-pl.y)<=(C().rng?C().rng+40:MOB[m.k].sz+50)&&(m.boss||m.hp>s.dmg*1.3||(P.cls!=='kn'&&mobs.filter(o=>Math.hypot(o.x-m.x,o.y-m.y)<90).length>1)))skQ()}}
+ if(P.auto&&P.as!==0&&!Z.safe){if(ao('e')&&P.hp<s.mhp*.5&&P.mp>=15&&pl.ecd<=0)skE();else if(ao('q')&&pl.tg&&pl.qcd<=0&&P.mp>=C().q.mp+(P.hp<s.mhp*.75?15:0)){const m=pl.tg;if(P.mp>=C().q.mp&&Math.hypot(m.x-pl.x,m.y-pl.y)<=(C().rng?C().rng+40:MOB[m.k].sz+50)&&(m.boss||m.hp>s.dmg*1.3||(P.cls!=='kn'&&mobs.filter(o=>Math.hypot(o.x-m.x,o.y-m.y)<90).length>1)))skQ()}}
  if(P.ap&&P.hp<s.mhp*.45)usePot();
  if(P.ap&&P.mp<s.mmp*.3&&!Z.safe)useMp();
  if(P.auto&&P.as!==0&&!Z.safe&&pl.tg){const m=pl.tg,c=C(),dd=Math.hypot(m.x-pl.x,m.y-pl.y),pack=mobs.filter(o=>Math.hypot(o.x-m.x,o.y-m.y)<120).length,res=P.hp<s.mhp*.75?15:0;
-  const xi=EX().findIndex((d,i)=>P.lv>=d.lv&&(pl['x'+i+'cd']||0)<=0&&P.mp>=d.mp+res&&(d.t==='buff'?(m.boss||pack>=2||mobs.filter(o=>o.ag).length>=2):d.t==='aoe'||d.t==='whirl'?dd<d.r&&(m.boss||pack>=2):dd<=(c.rng||60)+160&&(m.boss||pack>=2||d.t==='proj'||m.hp>s.dmg*3)));
+  const xi=EX().findIndex((d,i)=>ao('x'+i)&&P.lv>=d.lv&&(pl['x'+i+'cd']||0)<=0&&P.mp>=d.mp+res&&(d.t==='buff'?(m.boss||pack>=2||mobs.filter(o=>o.ag).length>=2):d.t==='aoe'||d.t==='whirl'?dd<d.r&&(m.boss||pack>=2):dd<=(c.rng||60)+160&&(m.boss||pack>=2||d.t==='proj'||m.hp>s.dmg*3)));
   if(xi>=0)skX(xi);
-  else if(P.lv>=15&&(pl.scd||0)<=0&&P.mp>=S3().mp+res&&(m.boss||pack>=2||P.cls==='ar'||m.hp>s.dmg*2)&&dd<=(c.rng?c.rng+60:300)&&(P.cls!=='kn'||dd>90||pack>=2))skS();
-  else if(P.job2&&(pl.jcd||0)<=0&&P.mp>=JS().mp+res&&(m.boss||pack>=2)&&dd<=(c.rng?c.rng+60:150))skJ();
-  else if((pl.rcd||0)<=0&&P.mp>=c.r.mp+res&&(m.boss||pack>=3||(P.cls==='kn'&&mobs.filter(o=>o.ag).length>=2))&&dd<=(c.rng?c.rng+60:150))skR();
-  else if((pl.fcd||0)<=0&&P.mp>=c.f.mp+res&&dd<=(c.rng?c.rng+40:110)&&(m.boss||pack>=2||m.hp>s.dmg*1.6))skF()}
+  else if(ao('s')&&P.lv>=15&&(pl.scd||0)<=0&&P.mp>=S3().mp+res&&(m.boss||pack>=2||P.cls==='ar'||m.hp>s.dmg*2)&&dd<=(c.rng?c.rng+60:300)&&(P.cls!=='kn'||dd>90||pack>=2))skS();
+  else if(ao('j')&&P.job2&&(pl.jcd||0)<=0&&P.mp>=JS().mp+res&&(m.boss||pack>=2)&&dd<=(c.rng?c.rng+60:150))skJ();
+  else if(ao('r')&&(pl.rcd||0)<=0&&P.mp>=c.r.mp+res&&(m.boss||pack>=3||(P.cls==='kn'&&mobs.filter(o=>o.ag).length>=2))&&dd<=(c.rng?c.rng+60:150))skR();
+  else if(ao('f')&&(pl.fcd||0)<=0&&P.mp>=c.f.mp+res&&dd<=(c.rng?c.rng+40:110)&&(m.boss||pack>=2||m.hp>s.dmg*1.6))skF()}
  updTele(dt);twUpd(dt);
  for(const m of mobs.slice())if(m.pz>0){m.pz-=dt;m.pzt-=dt;if(m.pzt<=0){m.pzt=.5;dotHit(m,m.pzm)}}
  for(const m of mobs){const mb=MOB[m.k],d=Math.hypot(pl.x-m.x,pl.y-m.y);raidUpd(m,dt);
