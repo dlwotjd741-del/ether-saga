@@ -328,7 +328,7 @@ function rs(){ZS=zsGet();const iw=innerWidth,ih=innerHeight;DPR=Math.min(QDPR||2
 addEventListener('resize',rs);rs();
 const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),CL=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const T=32,now=()=>performance.now();
-const INVMAX=300,BUILD='b80';
+const INVMAX=300,BUILD='b81';
 const RAR=[{n:'일반',c:'#e8e2d4'},{n:'고급',c:'#6fdc76'},{n:'희귀',c:'#5ab0ff'},{n:'영웅',c:'#cf8cff'},{n:'전설',c:'#ffa53a'},{n:'신화',c:'#ff4a7a'},{n:'초월',c:'#5ff2e8'},{n:'불멸',c:'#ffd76a'}];
 const BASE={
  t10w:{n:'태고의 대검',s:'w',t:10,atk:85,p:800000},t10a:{n:'태고의 갑주',s:'a',t:10,ac:48,p:800000},t10h:{n:'태고의 투구',s:'h',t:10,ac:25,p:736000},t10n:{n:'태고의 목걸이',s:'n',t:10,hp:650,ac:15,str:10,p:800000},t10e:{n:'태고의 귀걸이',s:'e',t:10,cr:19,atk:10,p:800000},t10r:{n:'태고의 반지',s:'r',t:10,atk:24,dex:8,p:800000},t11w:{n:'망령왕의 대검',s:'w',t:11,atk:105,p:1200000},t11a:{n:'망령왕의 갑주',s:'a',t:11,ac:57,p:1200000},t11h:{n:'망령왕의 투구',s:'h',t:11,ac:30,p:1104000},t11n:{n:'망령왕의 목걸이',s:'n',t:11,hp:800,ac:17,str:11,p:1200000},t11e:{n:'망령왕의 귀걸이',s:'e',t:11,cr:21,atk:12,p:1200000},t11r:{n:'망령왕의 반지',s:'r',t:11,atk:29,dex:9,p:1200000},t12w:{n:'성좌의 대검',s:'w',t:12,atk:128,p:1800000},t12a:{n:'성좌의 갑주',s:'a',t:12,ac:67,p:1800000},t12h:{n:'성좌의 투구',s:'h',t:12,ac:35,p:1656000},t12n:{n:'성좌의 목걸이',s:'n',t:12,hp:970,ac:19,str:12,p:1800000},t12e:{n:'성좌의 귀걸이',s:'e',t:12,cr:23,atk:14,p:1800000},t12r:{n:'성좌의 반지',s:'r',t:12,atk:34,dex:10,p:1800000},t13w:{n:'마신의 대검',s:'w',t:13,atk:155,p:2600000},t13a:{n:'마신의 갑주',s:'a',t:13,ac:78,p:2600000},t13h:{n:'마신의 투구',s:'h',t:13,ac:41,p:2392000},t13n:{n:'마신의 목걸이',s:'n',t:13,hp:1160,ac:21,str:13,p:2600000},t13e:{n:'마신의 귀걸이',s:'e',t:13,cr:25,atk:16,p:2600000},t13r:{n:'마신의 반지',s:'r',t:13,atk:40,dex:11,p:2600000},t14w:{n:'종말의 대검',s:'w',t:14,atk:185,p:3600000},t14a:{n:'종말의 갑주',s:'a',t:14,ac:90,p:3600000},t14h:{n:'종말의 투구',s:'h',t:14,ac:48,p:3312000},t14n:{n:'종말의 목걸이',s:'n',t:14,hp:1380,ac:23,str:14,p:3600000},t14e:{n:'종말의 귀걸이',s:'e',t:14,cr:27,atk:18,p:3600000},t14r:{n:'종말의 반지',s:'r',t:14,atk:47,dex:12,p:3600000},
@@ -356,7 +356,7 @@ const SETS=[{n:'태고 세트',ks:['t10w','t10a','t10h','t10n','t10e','t10r'],b2
   BASE['xl'+t]={n:p+' 벨트',s:'l',t,hp:Math.round(20+t*t*7),ac:Math.max(1,Math.round(A*.25)),p:pr,gc:GC[t-1]}}}
 function setOf(k){return SETS.find(x=>x.ks.includes(k))}
 function setB(){const o={ac:0,hp:0,cr:0,dmgp:0,act:[]};const have=Object.values(P.eq).filter(Boolean).map(i=>i.k);for(const st of SETS){const n=st.ks.filter(k=>have.includes(k)).length;if(n>=2){const b=n>=3?st.b3:st.b2;for(const k in b)o[k]+=b[k];o.act.push(st.n+' '+Math.min(n,3)+'세트')}}return o}
-const SLOTN={w:'무기',a:'갑옷',h:'투구',r:'반지',n:'목걸이',e:'귀걸이',g:'장갑',f:'신발',l:'벨트'},SAFE={w:6,a:4,h:4};
+const SLOTN={w:'무기',a:'갑옷',h:'투구',r:'반지',n:'목걸이',e:'귀걸이',g:'장갑',f:'신발',l:'벨트'},SAFE={w:6,a:4,h:4,r:4,n:4,e:4,g:4,f:4,l:4},ENCMAX=20;
 const MPOT={m1:{n:'파란 물약',h:40,p:30,c:'#4a8aff',mp:1},m2:{n:'진한 파란 물약',h:120,p:110,c:'#6a5aff',mp:1}};
 const POT={m1:MPOT.m1,m2:MPOT.m2,p1:{n:'빨간 물약',h:45,p:20,c:'#e0473a'},p2:{n:'주황 물약',h:120,p:70,c:'#f08a2a'},p3:{n:'맑은 물약',h:280,p:200,c:'#bfe8ff'}};
 const CLS={kn:{n:'기사',ic:'🛡️',rng:0,spd:1,hp:1.15,mp:1,ac:2,crit:0,q:{n:'강타',ic:'💥',mp:8,cd:4000},f:{n:'회오리',ic:'🌀',mp:14,cd:6000},r:{n:'수호함성',ic:'📯',mp:18,cd:25000},d:'근접 전투 · 높은 체력과 방어 · 강타로 땅을 가른다'},
@@ -601,7 +601,7 @@ function openApp(){const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)
  cloudSave();rankSave()}catch(e){}})();
 
 const GRM=[.7,.85,1,1.3,1.7,2.2,3,4];
-const gmul=(it,k)=>{const r=GRM[it.r]==null?1:GRM[it.r],e=it.e||0,em=1+e*.05+Math.max(0,e-6)*.04;return ((k==='atk'||k==='ac'||k==='hp')?r:1+(r-1)*.5)*(k==='cr'?1:em)};
+const gmul=(it,k)=>{const r=GRM[it.r]==null?1:GRM[it.r],e=it.e||0,em=1+e*.07+Math.max(0,e-6)*.03+(e>=10?.1:0)+(e>=15?.2:0)+(e>=20?.3:0);return ((k==='atk'||k==='ac'||k==='hp')?r:1+(r-1)*.5)*(k==='cr'?1:em)};
 const ib=(it,k)=>{const v=(BASE[it.k][k]||0)+((it.b&&it.b[k])||0);return v?Math.round(v*gmul(it,k)):0};
 function eqs(k){let s=0;for(const sl in P.eq){const it=P.eq[sl];if(it)s+=ib(it,k)}return s}
 const TRN={atk:{n:'공격 수련',ic:'⚔️',d:l=>'공격력 +'+(l*2)+'%'},def:{n:'방어 수련',ic:'🛡️',d:l=>'방어력 +'+(l*2)+'%'},hp:{n:'체력 수련',ic:'❤️',d:l=>'최대 HP +'+(l*3)+'%'},cr:{n:'치명 수련',ic:'🎯',d:l=>'치명타 +'+(l*.5)+'%'}};
@@ -616,7 +616,7 @@ function openGs(){const G=P.gold,tr=P.tr||{},bf=P.bf||{};const tab=(k,n)=>`<butt
  if(gsTab==='tr')h+=Object.entries(TRN).map(([k,d])=>{const l=tr[k]||0,c=trCost(l),mx=l>=TRMAX;return `<div class="it"><span style="font-size:24px;width:34px;text-align:center">${d.ic}</span><div class="nm">${d.n} <span style="color:var(--gold)">Lv ${l}/${TRMAX}</span><small>${d.d(l)}${mx?'':' → '+d.d(l+1)}</small></div><button class="sb g" data-tr="${k}" type="button" ${!mx&&G>=c?'':'disabled'}>${mx?'MAX':c.toLocaleString()+' G'}</button></div>`}).join('')+'<p class="tip">수련 효과는 영구적이다. 단계가 오를수록 비용이 늘어난다.</p>';
  else if(gsTab==='bf')h+=Object.entries(BUFS).map(([k,d])=>{const left=Math.max(0,(bf[k]||0)-Date.now()),p=d.p();return `<div class="it"><span style="font-size:24px;width:34px;text-align:center">${d.ic}</span><div class="nm">${d.n}<small>30분 · ${left?'<b style="color:#7dff8a">남은 시간 '+Math.ceil(left/60000)+'분</b>':'비활성'}</small></div><button class="sb g" data-bf="${k}" type="button" ${G>=p&&left<150*60000?'':'disabled'}>${p.toLocaleString()} G</button></div>`}).join('')+'<p class="tip">여러 번 사면 시간이 이어서 늘어난다 (최대 3시간). 접속하지 않는 동안에도 시간은 흐른다.</p>';
  else if(gsTab==='bx'){const t=gsTier(),p1=boxP(t),p2=boxP(t,1);h+=`<div class="it"><span style="font-size:24px;width:34px;text-align:center">📦</span><div class="nm">장비 상자 <span style="color:var(--gold)">${t}티어</span><small>고급 이상 확정 · 영웅 12% · 전설 3%</small></div><div style="display:flex;flex-direction:column;gap:4px"><button class="sb g" data-bx="0" data-n="1" type="button" ${G>=p1?'':'disabled'}>${p1.toLocaleString()} G</button><button class="sb" data-bx="0" data-n="10" type="button" ${G>=p1*10?'':'disabled'}>10회</button></div></div><div class="it"><span style="font-size:24px;width:34px;text-align:center">🎁</span><div class="nm">황금 장비 상자 <span style="color:var(--gold)">${t}티어</span><small>희귀 이상 확정 · 영웅 38% · 전설 12% · 보스 전용템 6%</small></div><div style="display:flex;flex-direction:column;gap:4px"><button class="sb g" data-bx="1" data-n="1" type="button" ${G>=p2?'':'disabled'}>${p2.toLocaleString()} G</button><button class="sb" data-bx="1" data-n="10" type="button" ${G>=p2*10?'':'disabled'}>10회</button></div></div><p class="tip">티어는 현재 레벨에 맞는 사냥터를 따른다. 가방 빈칸 ${INVMAX-P.inv.length}칸.</p>`}
- else{const MT=[['bs','축복받은 주문서','강화 실패해도 장비가 사라지지 않는다',60000],['sw','무기 강화 주문서 ×10','무기 강화 +1',14000],['sa','갑옷 강화 주문서 ×10','갑옷·투구 강화 +1',9500],['gs','각인석 ×5','장비 옵션 재설정',GSTONE.p*5]];h+=MT.map(([k,n,d,p],i)=>`<div class="it">${icn(k,0)}<div class="nm">${n}<small>${d}</small></div><button class="sb g" data-mt="${i}" type="button" ${G>=p?'':'disabled'}>${p.toLocaleString()} G</button></div>`).join('')}
+ else{const MT=[['bs','축복받은 주문서','1~3단계 강화 · 실패해도 수치·장비 보호',60000],['sw','무기 강화 주문서 ×10','무기 강화 +1',14000],['sa','갑옷 강화 주문서 ×10','갑옷·투구 강화 +1',9500],['gs','각인석 ×5','장비 옵션 재설정',GSTONE.p*5]];h+=MT.map(([k,n,d,p],i)=>`<div class="it">${icn(k,0)}<div class="nm">${n}<small>${d}</small></div><button class="sb g" data-mt="${i}" type="button" ${G>=p?'':'disabled'}>${p.toLocaleString()} G</button></div>`).join('')}
  openP('골드샵',h,'gs');const B=$('pbd');
  B.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{gsTab=b.dataset.gt;openGs()});
  B.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const k=b.dataset.tr;P.tr=P.tr||{};const l=P.tr[k]||0,c=trCost(l);if(l>=TRMAX||P.gold<c)return;P.gold-=c;P.tr[k]=l+1;sfx('lvl');log(TRN[k].ic+' '+TRN[k].n+' Lv '+(l+1)+' 달성!','#7dff8a');hud();save();openGs()});
@@ -1017,23 +1017,32 @@ function openEng(src,key,res){const it=src==='inv'?P.inv[key]:P.eq[key];if(!it){
  <p>각인석을 쓰면 등급은 그대로, 추가 옵션(힘·민첩·체력·공격·HP)이 무작위로 다시 정해진다.</p><div class="cons" style="justify-content:center;margin:10px 0"><div>${`<img alt="" src="${icon('gs',0)}" style="width:24px;height:24px;vertical-align:-7px;image-rendering:pixelated;margin-right:3px">`}각인석 ${P.c.gs||0}</div></div>
  <div style="display:flex;gap:8px;justify-content:center"><button class="sb g" id="egN" type="button" ${(P.c.gs||0)>0?'':'disabled'}>각인석 사용</button><button class="sb" id="egB" type="button">가방으로</button></div><p class="tip">각인석은 상점(3,000 G)·몬스터·보스에게서 얻는다.</p></div>`,'enc');
  $('egN').onclick=()=>{if((P.c.gs||0)<1)return;P.c.gs--;const before=src==='inv'?cpWith(sl,it):cpOf(S());it.b=mkItem(it.k,it.r).b;const after=src==='inv'?cpWith(sl,it):cpOf(S());sfx('ok');dmInc('g');hud();save();openEng(src,key,{d:after-before})};$('egB').onclick=()=>openInv()}
-function encChance(it){const sf=SAFE[BASE[it.k].s];if(it.e<sf)return 1;return Math.max(.08,.6-(it.e-sf)*.12)}
+const ENCR=[.9,.8,.7,.6,.5,.42,.35,.3,.25,.2,.16,.13,.1,.08];
+function encChance(it){const sf=SAFE[BASE[it.k].s]||4;if(it.e<sf)return 1;if(it.e>=ENCMAX)return 0;const d=it.e-sf;return Math.min(1,(ENCR[d]==null?.06:ENCR[d])+(it.fs||0)*.03)}
 function openEnc(src,key,res){const it=res&&res.gone?res.it:src==='inv'?P.inv[key]:P.eq[key];if(!it){openInv();return}
- const b=BASE[it.k],wpn=b.s==='w',sk=wpn?'sw':'sa',sf=SAFE[b.s],ch=encChance(it);
- const orb=res?`orb ${res.ok?'ok':'no'} spin`:'orb';
- openP('강화의 제단',`<div class="enc"><div class="${orb}"><img alt="" src="${icon(it.k,it.r)}" style="width:88px;height:88px;image-rendering:pixelated"></div><div class="big" style="color:${res&&!res.ok?'#ff7a6a':RAR[it.r].c}">${res&&res.gone?esc(res.name)+' 증발':esc(iname(it))}</div>
- <p>${res?(res.ok?'강화 성공! 장비가 푸르게 빛난다':res.gone?'강렬한 빛과 함께 장비가 사라졌다…':''):esc(idesc(it))}</p>
- ${res&&res.gone?'':`<p>안전 강화 <b style="color:var(--ink)">+${sf}</b>까지는 실패 없음 · 다음 성공 확률 <b style="color:${ch<1?'#ff9a7a':'#7dff8a'}">${Math.round(ch*100)}%</b></p>
- ${ch<1?'<p style="color:#ff9a7a">안전 강화를 넘었다. 실패하면 장비가 증발한다!</p>':''}`}
- <div class="cons" style="justify-content:center;margin:10px 0">${wpn?`<div>무기 주문서 ${P.c.sw}</div>`:`<div>갑옷 주문서 ${P.c.sa}</div>`}<div style="color:#ffe08a">축복 주문서 ${P.c.bs} (+1~3)</div></div>
- ${res&&res.gone?'':`<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="sb g" id="eN" type="button" ${P.c[sk]>0?'':'disabled'}>${wpn?'무기':'갑옷'} 주문서 읽기</button><button class="sb" id="eB" type="button" ${P.c.bs>0?'':'disabled'}>축복 주문서 읽기</button></div>`}
- <p class="tip">+${sf} 넘으면 단계마다 확률이 떨어진다. ${wpn?'+7부터 무기는 강화당 공격력이 2씩 오른다.':'방어구는 강화당 방어 +1.'}</p>
- <button class="sb" id="eBk" type="button" style="margin-top:8px">가방으로</button></div>`,'enc');
- const go=bl=>{dmInc('e');const c=encChance(it);if(bl)P.c.bs--;else P.c[sk]--;const name=iname(it);
-  if(Math.random()<c){const add=bl?RI(1,3):1;let e=it.e;for(let i=0;i<add;i++){if(i>0&&Math.random()>encChance({k:it.k,e}))break;e++}it.e=Math.min(15,e);P.be=Math.max(P.be||0,it.e);sfx('ok');log(name+' → '+iname(it)+' 강화 성공!','#9fd0ff');if(it.e>=8)ann('✦ '+iname(it)+' 강화 성공! ✦');save();hud();openEnc(src,key,{ok:1})}
-  else{if(src==='inv')P.inv.splice(key,1);else P.eq[key]=null;SFn=-1;sfx('fail');log(jo(name,'이','가')+' 증발했다…','#ff7a6a');ann(name+' 증발…');save();hud();openEnc(src,key,{ok:0,gone:1,name,it})}};
- const n=$('eN'),bb=$('eB');if(n)n.onclick=()=>go(false);if(bb)bb.onclick=()=>go(true);$('eBk').onclick=()=>openInv();}
-
+ const b=BASE[it.k],wpn=b.s==='w',sk=wpn?'sw':'sa',sf=SAFE[b.s]||4,ch=encChance(it),mx=it.e>=ENCMAX;
+ const orb=res?`orb ${res.ok?'ok':'no'} spin`:'orb';const mk=(b.atk||ib(it,'atk'))?'atk':'ac',ml=mk==='atk'?'공격':'방어';
+ const cur0=ib(it,mk),nx=ib(Object.assign({},it,{e:Math.min(ENCMAX,it.e+1)}),mk);const risk=it.e<sf?'safe':it.e<10?'down':'boom';
+ const msg=res?(res.ok?`<b style="color:#7dff8a">강화 성공! +${res.add>1?res.add+' 단계 ':''}${it.e}</b>`:res.gone?'강렬한 빛과 함께 장비가 사라졌다…':res.prot?'<b style="color:#ffe08a">실패… 하지만 축복의 힘으로 강화 수치를 지켰다!</b> (다음 확률 +3%)':`<b style="color:#ff9a7a">실패… 강화 수치 -1</b> (다음 확률 +3%)`):'';
+ openP('강화의 제단',`<div class="enc"><div class="${orb}"><img alt="" src="${icon(it.k,it.r)}" style="width:88px;height:88px;image-rendering:pixelated;${it.e>=15?'filter:drop-shadow(0 0 8px #ffd24a)':it.e>=10?'filter:drop-shadow(0 0 6px #7fd0ff)':''}"></div><div class="big" style="color:${res&&res.gone?'#ff7a6a':RAR[it.r].c}">${res&&res.gone?esc(res.name)+' 증발':esc(iname(it))}</div>
+ <p>${msg||esc(idesc(it))}</p>
+ ${res&&res.gone?'':mx?'<p style="color:#ffd24a;font-size:15px"><b>✦ 최대 강화 +'+ENCMAX+' 달성! ✦</b></p>':`<div style="background:rgba(255,255,255,.05);border-radius:10px;padding:8px;margin:6px 0;line-height:1.6"><div>${ml} <b>${cur0.toLocaleString()}</b> → <b style="color:#7dff8a">${nx.toLocaleString()}</b> <small style="color:#9adf7a">(+${(nx-cur0).toLocaleString()})</small></div>
+ <div>성공 확률 <b style="color:${ch>=1?'#7dff8a':ch>=.5?'#ffd98a':'#ff9a7a'};font-size:16px">${Math.round(ch*100)}%</b>${it.fs?` <small style="color:#8fd0ff">(실패 보정 +${it.fs*3}%)</small>`:''}</div>
+ <div style="font-size:12px;color:${risk==='safe'?'#7dff8a':risk==='down'?'#ffd98a':'#ff9a7a'}">${risk==='safe'?'안전 구간 · 실패 없음':risk==='down'?'실패하면 강화 -1 (장비는 안전)':'⚠ 실패하면 30% 확률로 증발, 아니면 -1'}</div></div>`}
+ <div class="cons" style="justify-content:center;margin:8px 0">${wpn?`<div>무기 주문서 ${P.c.sw}</div>`:`<div>방어구 주문서 ${P.c.sa}</div>`}<div style="color:#ffe08a">축복 주문서 ${P.c.bs}</div></div>
+ ${res&&res.gone||mx?'':`<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="sb g" id="eN" type="button" ${P.c[sk]>0?'':'disabled'}>주문서 읽기</button><button class="sb" id="eB" type="button" style="border-color:#ffd24a" ${P.c.bs>0?'':'disabled'}>✨ 축복 주문서</button>${it.e<sf?`<button class="sb" id="eS" type="button" ${P.c[sk]>0?'':'disabled'}>⏩ +${sf}까지 한 번에</button>`:''}</div>`}
+ <p class="tip" style="text-align:left">· 강화 1마다 장비 성능 +7%, +7부터 추가 +3%씩, +10·+15·+20 달성 때 보너스 +10%·+20%·+30% (최대 +${ENCMAX})<br>· 축복 주문서: 1~3단계 상승 + 실패해도 수치·장비 보호<br>· 실패할 때마다 그 장비의 다음 성공 확률 +3% (성공하면 초기화)<br>· +${sf}까지 실패 없음 · +10 미만은 실패해도 장비가 사라지지 않음</p>
+ <button class="sb" id="eBk" type="button" style="margin-top:6px">가방으로</button></div>`,'enc');
+ const go=bl=>{dmInc('e');const c=encChance(it);if(bl){if(P.c.bs<=0)return;P.c.bs--}else{if(P.c[sk]<=0)return;P.c[sk]--}const name=iname(it);
+  if(Math.random()<c){const add=bl?RI(1,3):1;let e=it.e,k=0;for(let i=0;i<add;i++){if(i>0&&Math.random()>encChance({k:it.k,e}))break;e++;k++;if(e>=ENCMAX)break}const was=it.e;it.e=Math.min(ENCMAX,e);it.fs=0;SFn=-1;P.be=Math.max(P.be||0,it.e);sfx('ok');log(name+' → '+iname(it)+' 강화 성공!','#9fd0ff');
+   const ms=[10,15,20].find(m=>was<m&&it.e>=m);if(ms){ann('🌟 +'+ms+' 달성! '+iname(it)+' 🌟');sfx('rare')}else if(it.e>=8)ann('✦ '+iname(it)+' 강화 성공! ✦');save();hud();openEnc(src,key,{ok:1,add:k})}
+  else{it.fs=(it.fs||0)+1;const sf2=SAFE[b.s]||4;
+   if(bl){sfx('fail');log(name+' 강화 실패 (축복으로 보호)','#ffe08a');save();hud();openEnc(src,key,{ok:0,prot:1});return}
+   if(it.e>=10&&Math.random()<.3){if(src==='inv')P.inv.splice(key,1);else P.eq[key]=null;SFn=-1;sfx('fail');log(jo(name,'이','가')+' 증발했다…','#ff7a6a');ann(name+' 증발…');save();hud();openEnc(src,key,{ok:0,gone:1,name,it});return}
+   it.e=Math.max(sf2,it.e-1);SFn=-1;sfx('fail');log(name+' 강화 실패 → '+iname(it),'#ff9a8a');save();hud();openEnc(src,key,{ok:0})}};
+ const n=$('eN'),bb=$('eB'),ss=$('eS');if(n)n.onclick=()=>go(false);if(bb)bb.onclick=()=>go(true);
+ if(ss)ss.onclick=()=>{let k=0;while(it.e<sf&&P.c[sk]>0){P.c[sk]--;it.e++;k++}SFn=-1;P.be=Math.max(P.be||0,it.e);sfx('ok');log(iname(it)+' 안전 강화 '+k+'회 완료','#9fd0ff');save();hud();openEnc(src,key,{ok:1,add:k})};
+ $('eBk').onclick=()=>openInv();}
 let cdxTab='w';
 function cdxSweep(){for(const it of P.inv)cdxReg(it);for(const s in P.eq)if(P.eq[s])cdxReg(P.eq[s])}
 function fmtP(p){if(p<=0)return '0%';const v=p*100;return (v>=10?v.toFixed(0):v>=1?v.toFixed(1):v>=.1?v.toFixed(2):v>=.01?v.toFixed(3):v.toPrecision(2))+'%'}
