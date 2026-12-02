@@ -246,6 +246,13 @@ body.xr .log{bottom:calc(196px + env(safe-area-inset-bottom))!important}
 .ivt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}.ivt .sb{padding:6px 2px;font-size:11.5px;white-space:nowrap}
 input,textarea,[contenteditable]{user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default;touch-action:manipulation!important;pointer-events:auto}
 .chin input{font-size:16px!important}
+#side.side{display:grid!important;grid-template-columns:repeat(3,46px);gap:4px!important;align-items:start}
+#side.side .grp{grid-column:1/-1;margin:2px 0 -1px!important;font-size:9px;text-align:left;padding-left:2px}
+#side.side .btn{width:46px!important;height:44px!important;min-height:0!important;font-size:9.5px!important;border-radius:11px!important;padding:1px!important}
+#side.side .btn .ic{font-size:16px!important;margin-bottom:0!important}
+#side.side .btn.sdt{grid-column:1/-1;width:auto!important;height:24px!important}
+#side.side.min{grid-template-columns:auto}#side.side.min .btn.sdt{width:60px!important}
+@media(max-width:380px){#side.side{grid-template-columns:repeat(3,42px)}#side.side .btn{width:42px!important;height:40px!important;font-size:9px!important}}
 .mask{z-index:40!important}
 </style></head><body>
 <canvas id="cv" aria-label="게임 화면"></canvas>
@@ -314,7 +321,7 @@ function rs(){ZS=zsGet();const iw=innerWidth,ih=innerHeight;DPR=Math.min(QDPR||2
 addEventListener('resize',rs);rs();
 const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),CL=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const T=32,now=()=>performance.now();
-const INVMAX=300,BUILD='b74';
+const INVMAX=300,BUILD='b75';
 const RAR=[{n:'일반',c:'#e8e2d4'},{n:'고급',c:'#6fdc76'},{n:'희귀',c:'#5ab0ff'},{n:'영웅',c:'#cf8cff'},{n:'전설',c:'#ffa53a'},{n:'신화',c:'#ff4a7a'}];
 const BASE={
  t10w:{n:'태고의 대검',s:'w',t:10,atk:85,p:800000},t10a:{n:'태고의 갑주',s:'a',t:10,ac:48,p:800000},t10h:{n:'태고의 투구',s:'h',t:10,ac:25,p:736000},t10n:{n:'태고의 목걸이',s:'n',t:10,hp:650,ac:15,str:10,p:800000},t10e:{n:'태고의 귀걸이',s:'e',t:10,cr:19,atk:10,p:800000},t10r:{n:'태고의 반지',s:'r',t:10,atk:24,dex:8,p:800000},t11w:{n:'망령왕의 대검',s:'w',t:11,atk:105,p:1200000},t11a:{n:'망령왕의 갑주',s:'a',t:11,ac:57,p:1200000},t11h:{n:'망령왕의 투구',s:'h',t:11,ac:30,p:1104000},t11n:{n:'망령왕의 목걸이',s:'n',t:11,hp:800,ac:17,str:11,p:1200000},t11e:{n:'망령왕의 귀걸이',s:'e',t:11,cr:21,atk:12,p:1200000},t11r:{n:'망령왕의 반지',s:'r',t:11,atk:29,dex:9,p:1200000},t12w:{n:'성좌의 대검',s:'w',t:12,atk:128,p:1800000},t12a:{n:'성좌의 갑주',s:'a',t:12,ac:67,p:1800000},t12h:{n:'성좌의 투구',s:'h',t:12,ac:35,p:1656000},t12n:{n:'성좌의 목걸이',s:'n',t:12,hp:970,ac:19,str:12,p:1800000},t12e:{n:'성좌의 귀걸이',s:'e',t:12,cr:23,atk:14,p:1800000},t12r:{n:'성좌의 반지',s:'r',t:12,atk:34,dex:10,p:1800000},t13w:{n:'마신의 대검',s:'w',t:13,atk:155,p:2600000},t13a:{n:'마신의 갑주',s:'a',t:13,ac:78,p:2600000},t13h:{n:'마신의 투구',s:'h',t:13,ac:41,p:2392000},t13n:{n:'마신의 목걸이',s:'n',t:13,hp:1160,ac:21,str:13,p:2600000},t13e:{n:'마신의 귀걸이',s:'e',t:13,cr:25,atk:16,p:2600000},t13r:{n:'마신의 반지',s:'r',t:13,atk:40,dex:11,p:2600000},t14w:{n:'종말의 대검',s:'w',t:14,atk:185,p:3600000},t14a:{n:'종말의 갑주',s:'a',t:14,ac:90,p:3600000},t14h:{n:'종말의 투구',s:'h',t:14,ac:48,p:3312000},t14n:{n:'종말의 목걸이',s:'n',t:14,hp:1380,ac:23,str:14,p:3600000},t14e:{n:'종말의 귀걸이',s:'e',t:14,cr:27,atk:18,p:3600000},t14r:{n:'종말의 반지',s:'r',t:14,atk:47,dex:12,p:3600000},
@@ -1271,7 +1278,7 @@ function updCam(dt){const t=camTgt();if(!cam.ok){cam.x=t.x;cam.y=t.y;cam.ok=true
 function moveTo(x,y,sp,dt,stop){const dx=x-pl.x,dy=y-pl.y,d=Math.hypot(dx,dy);if(d<3)return true;const v=stop?sp:Math.min(sp,d*6+20);pl.dvx=dx/d*v;pl.dvy=dy/d*v;if(Math.abs(dx)>3)pl.dir=dx>0?1:-1;return false}
 let lt=now(),regT=0,bossChk=0,hstop=0,bossWarn=0;
 let tglA=[],tglK='',tglT=0;
-function renderTgl(){const L=$('tgl'),gg=mobs.find(o=>o.k==='ggb');{const bm=Z.safe||Z.arena?null:mobs.find(o=>o.boss),bb=$('bsB');bb.style.display=bm?'':'none';if(bm){$('bsN').textContent=MOB[bm.k].n+(pl.tg===bm?' 공격 중':'');bb.style.opacity=pl.tg===bm?.75:1;$('bsH').textContent=Math.max(0,Math.round(bm.hp/bm.mhp*100))+'%'}}const gb=$('ggbB');gb.style.display=gg&&!Z.safe?'':'none';if(gg)$('ggbT').textContent=Math.max(0,Math.ceil(gg.gt==null?45:gg.gt))+'초';if(gg&&!Z.safe){const r=L.getBoundingClientRect(),qr=$('qbox').getBoundingClientRect(),top=r.height>4?r.bottom+6:(qr.height?qr.bottom+8:200),st=(k,v)=>gb.style.setProperty(k,v,'important');st('left',Math.round(r.left||10)+'px');st('top',Math.round(top)+'px');st('transform','none');st('max-width','none');st('white-space','nowrap');st('font-size','11.5px');st('padding','6px 10px');st('border-radius','12px')}
+function renderTgl(){const L=$('tgl'),gg=mobs.find(o=>o.k==='ggb');{const bm=Z.safe||Z.arena?null:mobs.find(o=>o.boss),bb=$('bsB');bb.style.display=bm?'':'none';if(bm){$('bsN').textContent=MOB[bm.k].n+(pl.tg===bm?' 공격 중':'');bb.style.opacity=pl.tg===bm?.75:1;$('bsH').textContent=Math.max(0,Math.round(bm.hp/bm.mhp*100))+'%'}}const gb=$('ggbB');gb.style.display=gg&&!Z.safe?'':'none';if(gg)$('ggbT').textContent=Math.max(0,Math.ceil(gg.gt==null?45:gg.gt))+'초';{const r=L.getBoundingClientRect(),qr=$('qbox').getBoundingClientRect();let top=r.height>4?r.bottom+6:(qr.height?qr.bottom+8:200);const bb=$('bsB');if(bb.style.display!=='none'){const st=(k,v)=>bb.style.setProperty(k,v,'important');st('left',Math.round(r.left||10)+'px');st('top',Math.round(top)+'px');st('transform','none');st('font-size','11.5px');st('padding','6px 10px');st('border-radius','12px');st('white-space','nowrap');st('max-width','none');top+=bb.getBoundingClientRect().height+6}gb._top=top}if(gg&&!Z.safe){const r=L.getBoundingClientRect(),top=gb._top||200,st=(k,v)=>gb.style.setProperty(k,v,'important');st('left',Math.round(r.left||10)+'px');st('top',Math.round(top)+'px');st('transform','none');st('max-width','none');st('white-space','nowrap');st('font-size','11.5px');st('padding','6px 10px');st('border-radius','12px')}
  if(Z.safe){if(tglK!=='x'){L.innerHTML='';tglK='x'}return}
  const near=mobs.map(o=>[o,Math.hypot(o.x-pl.x,o.y-pl.y)]).filter(a=>a[1]<340||a[0]===pl.tg).sort((a,b)=>(b[0].k==='ggb')-(a[0].k==='ggb')||(b[0].ag?1:0)-(a[0].ag?1:0)||a[1]-b[1]).slice(0,4).map(a=>a[0]);
  const qb=$('qbox');{const r0=qb?qb.getBoundingClientRect():null,r=r0&&r0.height>0?r0:null;L.style.top=(r?r.bottom+8:Math.round(innerHeight*.3))+'px'}
