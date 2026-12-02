@@ -24,7 +24,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;b
 <div class="top"><div><h1>⚔ 픽셀 히어로즈 · 통계</h1><div class="sub" id="sub">관리자 전용 페이지</div></div><div id="acts" style="display:none"><button class="ghost" id="rf">새로고침</button> <button class="ghost" id="lo">로그아웃</button></div></div>
 <div id="app"></div>
 <script>
-const API='%%GAS_URL%%';
+const API='https://script.google.com/macros/s/AKfycbz1DfhotnLMiAI53MRqWlOwLwLYdRm9jTE-Wam4DEzGUr6jszbySf51eVHI0bfNB8Md6w/exec';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CN={kn:'🛡️ 기사',mg:'🔮 마법사',ar:'🏹 궁수'};
 function login(msg){$('acts').style.display='none';$('app').innerHTML=`<div class="login"><b>관리자 키</b><div class="sub" style="margin:4px 0 0">Apps Script 스크립트 속성의 ADMIN_KEY 값을 입력하세요. 이 기기에만 저장됩니다.</div><input id="k" type="password" autocomplete="current-password" placeholder="관리자 키"><button id="go" style="width:100%">통계 보기</button>${msg?`<p class="err">${msg}</p>`:''}</div>`;

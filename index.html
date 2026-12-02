@@ -414,7 +414,7 @@ let sfxT={};function sfx(k){if(!P||!P.snd||!AC)return;const t=performance.now();
 /* cloud save & ranking */
 let DB=null,UID=null,cloudStr='',rankStr='';
 async function cloudSave(){if(!DB||cloudSave.b)return;const s=JSON.stringify(P);if(s===cloudStr)return;cloudSave.b=1;try{await DB.doc('data/users/'+UID+'/save').set({s,ts:P.ts||0});cloudStr=s}catch(e){}cloudSave.b=0}
-const GAS='%%GAS_URL%%',ISGH=/github\.io$/.test(location.hostname),GASON=ISGH&&/^https:\/\/script\.google\.com\//.test(GAS);
+const GAS='https://script.google.com/macros/s/AKfycbz1DfhotnLMiAI53MRqWlOwLwLYdRm9jTE-Wam4DEzGUr6jszbySf51eVHI0bfNB8Md6w/exec',ISGH=/github\.io$/.test(location.hostname),GASON=ISGH&&/^https:\/\/script\.google\.com\//.test(GAS);
 const GUID=(()=>{try{let u=localStorage.getItem('ether_uid');if(!u||!/^[a-z0-9]{8,24}$/.test(u)){u=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,16);localStorage.setItem('ether_uid',u)}return u}catch(e){return 'anon'+Math.random().toString(36).slice(2,10)}})();
 const PLAT=(/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'android':'pc')+((matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'-app':'');
 function gasPost(o,beacon){if(!GASON)return;const body=JSON.stringify(Object.assign({uid:GUID},o));try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(GAS,new Blob([body],{type:'text/plain'}));return}fetch(GAS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
