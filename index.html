@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>에테르 사가</title><link rel="artifact-thumbnail" href="thumb.png">
+<title>픽셀 히어로즈</title><link rel="artifact-thumbnail" href="thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -222,6 +222,7 @@ body.xr .log{bottom:calc(214px + env(safe-area-inset-bottom))!important}
   <button class="btn" id="bGs" type="button"><span class="ic">💎</span>골드샵</button>
   <button class="btn" id="bRw" type="button" style="position:relative"><span class="ic">🎁</span>보상<b id="rwd" style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;line-height:18px;display:none"></b></button>
   <button class="btn" id="bRk" type="button"><span class="ic">🏆</span>랭킹</button>
+  <button class="btn" id="bApp" type="button" style="display:none;border-color:#7ac0f0"><span class="ic">📲</span>앱 설치</button>
 </div>
 <div class="log" id="log"></div>
 <div class="ann" id="ann"></div>
@@ -249,7 +250,7 @@ body.xr .log{bottom:calc(214px + env(safe-area-inset-bottom))!important}
    </div>
   </div>
 </div>
-<div class="title" id="ttl"><div class="logo">에테르 사가</div><div class="sub">잃어버린 빛의 대륙</div><div class="who" id="who"></div><button class="start" id="go" type="button">모험 시작</button><p class="hint">화면을 눌러 이동 · 몬스터를 눌러 공격<br>PC: WASD 이동 · Space 공격 · Q 강타 · E 치유</p></div>
+<div class="title" id="ttl"><div class="logo">픽셀 히어로즈</div><div class="sub">잃어버린 빛의 대륙</div><div class="who" id="who"></div><button class="start" id="go" type="button">모험 시작</button><button class="sb" id="goApp" type="button" style="display:none;margin:10px auto 0;padding:9px 18px;font-size:14px;border-color:#7ac0f0;color:#cfeaff">📲 앱으로 설치하기</button><p class="hint">화면을 눌러 이동 · 몬스터를 눌러 공격<br>PC: WASD 이동 · Space 공격 · Q 강타 · E 치유</p></div>
 <div class="mask" id="mask"><div class="pan" role="dialog" aria-modal="true"><div class="ph"><h2 id="pt"></h2><button class="x" id="px" type="button" aria-label="닫기">✕</button></div><div class="pb" id="pbd"></div></div></div>
 <script>
 {
@@ -413,8 +414,31 @@ let sfxT={};function sfx(k){if(!P||!P.snd||!AC)return;const t=performance.now();
 /* cloud save & ranking */
 let DB=null,UID=null,cloudStr='',rankStr='';
 async function cloudSave(){if(!DB||cloudSave.b)return;const s=JSON.stringify(P);if(s===cloudStr)return;cloudSave.b=1;try{await DB.doc('data/users/'+UID+'/save').set({s,ts:P.ts||0});cloudStr=s}catch(e){}cloudSave.b=0}
-async function rankSave(){if(!DB||rankSave.b)return;const r={n:String(P.nick||'모험가').slice(0,10),lv:P.lv,k:P.kills,be:P.be||0,qd:P.qd||0,cp:cpOf(S()),c:P.cls||'kn',tw:P.tw||0,j2:P.job2?1:0,ti:(P.title&&(ACH.find(a=>a.id===P.title)||{}).n)||'',t:Date.now()},s=JSON.stringify([r.n,r.lv,r.k,r.be,r.cp,r.c,r.tw,r.j2]);if(s===rankStr)return;rankSave.b=1;try{await DB.doc('rank/'+UID).set(r);rankStr=s}catch(e){}rankSave.b=0}
-setInterval(()=>{cloudSave();rankSave()},30000);addEventListener('pagehide',()=>{cloudSave()});
+const GAS='%%GAS_URL%%',ISGH=/github\.io$/.test(location.hostname),GASON=ISGH&&/^https:\/\/script\.google\.com\//.test(GAS);
+const GUID=(()=>{try{let u=localStorage.getItem('ether_uid');if(!u||!/^[a-z0-9]{8,24}$/.test(u)){u=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,16);localStorage.setItem('ether_uid',u)}return u}catch(e){return 'anon'+Math.random().toString(36).slice(2,10)}})();
+const PLAT=(/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'android':'pc')+((matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'-app':'');
+function gasPost(o,beacon){if(!GASON)return;const body=JSON.stringify(Object.assign({uid:GUID},o));try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(GAS,new Blob([body],{type:'text/plain'}));return}fetch(GAS,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
+function gasEv(t,x){gasPost(Object.assign({a:'ev',t,lv:P?P.lv:0,c:P?P.cls||'':'',cp:P&&P.cp||0,p:PLAT},x||{}),t==='sess')}
+let sessT0=0,sessAcc=0;function sessMark(on){const n=Date.now();if(on){sessT0=n}else if(sessT0){sessAcc+=(n-sessT0)/1000;sessT0=0}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){sessMark(false);if(sessAcc>5){gasEv('sess',{dur:Math.round(sessAcc)});sessAcc=0}rankSave()}else if($('ttl').classList.contains('hide'))sessMark(true)});
+async function rankSave(){if(!DB){if(!GASON||rankSave.b)return;const r={n:String(P.nick||'모험가').slice(0,10),lv:P.lv,k:P.kills,cp:cpOf(S()),c:P.cls||'kn',tw:P.tw||0,j2:P.job2?1:0,ti:(P.title&&(ACH.find(a=>a.id===P.title)||{}).n)||''},s2=JSON.stringify(r);if(s2===rankStr)return;rankStr=s2;gasPost(Object.assign({a:'rank'},r));return}if(rankSave.b)return;const r={n:String(P.nick||'모험가').slice(0,10),lv:P.lv,k:P.kills,be:P.be||0,qd:P.qd||0,cp:cpOf(S()),c:P.cls||'kn',tw:P.tw||0,j2:P.job2?1:0,ti:(P.title&&(ACH.find(a=>a.id===P.title)||{}).n)||'',t:Date.now()},s=JSON.stringify([r.n,r.lv,r.k,r.be,r.cp,r.c,r.tw,r.j2]);if(s===rankStr)return;rankSave.b=1;try{await DB.doc('rank/'+UID).set(r);rankStr=s}catch(e){}rankSave.b=0}
+setInterval(()=>{cloudSave();rankSave()},30000);
+let instEv=null;const INST=()=>(matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+if(ISGH){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-192.png';document.head.appendChild(a);const m=document.createElement('meta');m.name='theme-color';m.content='#1a120c';document.head.appendChild(m)}catch(e){}
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});addEventListener('appinstalled',()=>{instEv=null;instUI();gasEv('install');ann('📲 앱 설치 완료!')});
+ setTimeout(()=>gasEv('visit'),1500)}
+function instUI(){const show=ISGH&&!INST();$('bApp').style.display=show?'':'none';$('goApp').style.display=show?'':'none'}
+function openApp(){const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua),inapp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+ const step=(n,t)=>`<div class="it" style="align-items:flex-start"><b style="min-width:26px;height:26px;border-radius:13px;background:var(--gold);color:#2a1a08;display:flex;align-items:center;justify-content:center;font-size:13px">${n}</b><div class="nm" style="white-space:normal">${t}</div></div>`;
+ let h='<p class="tip" style="margin-top:0">홈 화면에 설치하면 앱처럼 전체 화면으로 바로 열 수 있다. 무료이고 용량도 1MB 정도야.</p>';
+ if(INST())h+='<p class="tip" style="color:#9adf7a">✅ 이미 앱으로 실행 중이다!</p>';
+ else if(inapp)h+=step(1,'지금은 카카오톡·네이버 같은 앱 안의 브라우저라 설치가 안 돼.')+step(2,'오른쪽 위 <b>⋮</b> 또는 <b>공유</b> 메뉴에서 <b>다른 브라우저로 열기</b>(Chrome / Safari)를 눌러.')+step(3,'열린 브라우저에서 다시 <b>📲 앱 설치</b>를 눌러.');
+ else if(instEv)h+=`<button class="sb g" id="doInst" type="button" style="width:100%;padding:14px;font-size:16px">📲 지금 설치하기</button>`;
+ else if(ios)h+=step(1,'<b>Safari</b>로 이 페이지를 열어. (다른 브라우저는 설치가 안 될 수 있어)')+step(2,'아래쪽 가운데 <b>공유 버튼(□↑)</b>을 눌러.')+step(3,'메뉴에서 <b>홈 화면에 추가</b>를 누르고 <b>추가</b>.')+step(4,'홈 화면의 <b>픽셀 히어로즈</b> 아이콘으로 실행!');
+ else h+=step(1,'<b>Chrome</b> 또는 <b>Edge</b>로 이 페이지를 열어.')+step(2,'주소창 오른쪽의 <b>설치 아이콘(⊕)</b> 또는 메뉴 <b>⋮ → 앱 설치 / 홈 화면에 추가</b>를 눌러.')+step(3,'설치된 <b>픽셀 히어로즈</b> 아이콘으로 실행!');
+ h+='<p class="tip">세이브는 기기에 저장된다. 브라우저에서 하던 기록은 같은 기기의 앱에서 그대로 이어진다 (iOS는 Safari와 앱의 저장소가 따로라 처음부터 시작될 수 있어).</p>';
+ openP('📲 앱 설치',h,'app');const d=$('doInst');if(d)d.onclick=async()=>{if(!instEv)return;instEv.prompt();const r=await instEv.userChoice.catch(()=>null);instEv=null;instUI();closeP();if(r&&r.outcome==='accepted')ann('📲 설치 중…')}}addEventListener('pagehide',()=>{cloudSave()});
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;DB=db;UID=id;
  const sn=await DB.doc('data/users/'+UID+'/save').get();if(sn.exists){const d=sn.data();if(d&&d.s&&(d.ts||0)>(P.ts||0)){const np=JSON.parse(d.s);if(np&&np.eq){P=fix(np);if(P.zone===7)P.zone=0;bootLast=np.lastT||bootLast;save();enter(P.zone||0);hud();log('☁ 다른 기기에서 하던 모험을 불러왔다 (Lv '+P.lv+')','#9fd0ff');$('who').textContent='Lv '+P.lv+' '+(P.nick||'모험가')+' · '+ZONES[P.zone||0].n;$('go').textContent='이어하기'}}cloudStr=JSON.stringify(P)}
  cloudSave();rankSave()}catch(e){}})();
@@ -786,7 +810,7 @@ cv.addEventListener('pointermove',e=>{if(pdn&&!pl.tg&&!pl.npc)tap(e,false)});
 cv.addEventListener('pointerup',()=>pdn=false);cv.addEventListener('pointercancel',()=>pdn=false);
 const on=(id,f)=>$(id).addEventListener('click',f);
 on('bA',atkBtn);on('bQ',skQ);on('bE',skE);on('bF',skF);on('bR',skR);on('bJ',skJ);for(let i=0;i<4;i++)on('bX'+i,()=>skX(i));on('bPg',()=>{P.pg=P.pg?0:1;hud.xp=null;hud();save()});on('bS',skS);on('bPot',usePot);on('bMp',useMp);on('bAuto',()=>{P.auto=!P.auto;pl.qzSkip=null;if(!P.auto)P.qonly=0;if(P.auto&&P.as!==0)log('자동사냥 중 강타·치유도 알아서 쓴다 (능력치 창에서 끄기)','#9fd0ff');if(P.auto&&Z.safe)log('사냥터로 이동하면 자동사냥이 시작된다','#ffe08a');hud()});on('bAP',()=>{P.ap=!P.ap;hud()});
-on('bInv',()=>openInv());on('bMap',()=>openMap());on('bRk',()=>openRank());on('bPet',()=>openPet());on('bSk',()=>openSk());on('bRw',()=>openRw());on('bDg',()=>openDg());$('hudBox').addEventListener('click',e=>{e.stopPropagation();openSt()});['pointerdown','touchstart','mousedown'].forEach(ev=>$('hudBox').addEventListener(ev,e=>e.stopPropagation()));
+on('bInv',()=>openInv());on('bMap',()=>openMap());on('bRk',()=>openRank());on('bPet',()=>openPet());on('bSk',()=>openSk());on('bRw',()=>openRw());on('bDg',()=>openDg());on('bApp',()=>openApp());$('goApp').onclick=e=>{e.stopPropagation();openApp()};setTimeout(instUI,0);$('hudBox').addEventListener('click',e=>{e.stopPropagation();openSt()});['pointerdown','touchstart','mousedown'].forEach(ev=>$('hudBox').addEventListener(ev,e=>e.stopPropagation()));
 $('bsB').onclick=e=>{e.stopPropagation();const bm=mobs.find(o=>o.boss);if(!bm)return;P.qonly=0;pl.tg=bm;pl.mv=null;sfx('ok');log('👑 '+MOB[bm.k].n+'에게 돌격!','#ff9a7a')};
 $('ggbB').onclick=e=>{e.stopPropagation();const g2=mobs.find(o=>o.k==='ggb');if(!g2)return;P.qonly=0;pl.tg=g2;pl.mv=null;sfx('ok');log('💰 황금 고블린을 쫓는다!','#ffd34a')};
 $('tgl').addEventListener('click',e=>{const b=e.target.closest('[data-ti]');if(!b)return;e.stopPropagation();const m=tglA[+b.dataset.ti];if(m&&mobs.includes(m)){pl.tg=m;pl.mv=null;sfx('ok');tglK=''}});
@@ -870,7 +894,10 @@ function drawMM(){if($('mmw').classList.contains('min'))return;const z=Z,s=96/Ma
  g.fillStyle='#fff';g.fillRect(Math.round(pl.x*s-2),Math.round(pl.y*s-2),4,4)}
 async function openRank(){openP('명예의 전당',`<div class="sec" style="margin-top:0">내 이름</div><div class="nick"><input id="nk" maxlength="10" value="${esc(P.nick||'모험가')}" aria-label="닉네임"><button class="sb g" id="nks" type="button">저장</button></div><div id="rkl"><p class="tip">불러오는 중…</p></div>`,'rk');
  $('nks').onclick=()=>{const v=$('nk').value.trim().slice(0,10);if(!v)return;P.nick=v;hud();P.ts=Date.now();save();rankSave();log('이름을 '+v+'(으)로 바꿨다','#ffe08a');openRank()};
- const L=$('rkl');if(!DB){L.innerHTML='<p class="tip">랭킹은 claude.ai에 로그인한 상태에서 열면 볼 수 있다. 이 게임을 공유받은 친구들과 레벨을 겨룰 수 있다.</p>';return}
+ const L=$('rkl');if(!DB&&GASON){rankStr='';rankSave();const by=openRank.by||'cp';const tabs=`<div style="display:flex;gap:6px;margin:8px 0"><button class="sb ${by==='cp'?'g':''}" data-rb="cp" type="button" style="flex:1">⚔ 전투력</button><button class="sb ${by==='tw'?'g':''}" data-rb="tw" type="button" style="flex:1">🗼 무한의 탑</button></div>`;L.innerHTML=tabs+'<p class="tip">불러오는 중…</p>';const bind=()=>L.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{openRank.by=b.dataset.rb;openRank()});bind();
+  try{await new Promise(r=>setTimeout(r,600));const j=await fetch(GAS+'?a=top&by='+by+'&_='+Date.now()).then(r=>r.json());if(cur!=='rk')return;const me=GUID.slice(-4),rows=(j.list||[]).slice(0,30);
+   L.innerHTML=tabs+(rows.length?rows.map((r,i)=>`<div class="rk ${r.u===me&&r.n===(P.nick||'모험가')?'me':''}"><b>${i<3?['🥇','🥈','🥉'][i]:i+1}</b><span>${r.ti?`<small style="color:var(--gold)">[${esc(r.ti)}]</small> `:''}${esc(r.n||'모험가')}</span><small>${r.j2?(CLS2[r.c]||CLS2.kn).ic:(CLS[r.c]||CLS.kn).ic} Lv ${Number(r.lv)||1}</small><small style="color:#ffd98a">${by==='tw'?'🗼 '+(Number(r.tw)||0)+'층':'⚔ '+(Number(r.cp)||0).toLocaleString()}</small></div>`).join('')+'<p class="tip">전 세계 모험가 순위 · 30초마다 내 기록이 갱신된다.</p>':'<p class="tip">아직 기록이 없다. 첫 번째 주인공이 되어 보자!</p>');bind()}catch(e){L.innerHTML=tabs+'<p class="tip">랭킹 서버에 연결하지 못했다. 잠시 뒤 다시 열어 보자.</p>';bind()}return}
+ if(!DB){L.innerHTML='<p class="tip">랭킹은 claude.ai에 로그인한 상태에서 열면 볼 수 있다. 이 게임을 공유받은 친구들과 레벨을 겨룰 수 있다.</p>';return}
  await rankSave();const to=setTimeout(()=>{if(cur==='rk'&&L.textContent.includes('불러오는'))L.innerHTML='<p class="tip">랭킹 서버가 응답이 없다. 잠시 뒤 다시 열어 보자.</p>'},10000);
  try{const q=await DB.collection('rank').orderBy('cp','desc').limit(50).get();clearTimeout(to);if(cur!=='rk')return;const rows=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((Number(b.cp)||0)-(Number(a.cp)||0))||(b.lv-a.lv)).slice(0,30);
   L.innerHTML=rows.length?rows.map((r,i)=>`<div class="rk ${r.id===UID?'me':''}"><b>${i<3?['🥇','🥈','🥉'][i]:i+1}</b><span>${r.ti?`<small style="color:var(--gold)">[${esc(r.ti)}]</small> `:''}${esc(r.n||'모험가')}</span><small>${r.j2?(CLS2[r.c]||CLS2.kn).ic:(CLS[r.c]||CLS.kn).ic} Lv ${Number(r.lv)||1}</small><small style="color:#ffd98a">⚔ ${(Number(r.cp)||0).toLocaleString()}${r.tw?' · 🗼'+(Number(r.tw)||0)+'층':''}</small></div>`).join('')+'<p class="tip">전투력 순 · 이 게임을 공유받은 사람들끼리 순위가 합쳐진다. 30초마다 갱신.</p>':'<p class="tip">아직 기록이 없다.</p>'}
@@ -1265,8 +1292,8 @@ function ambient(dt){if(!GX)return;const cam=camPos(),k=dt*60;
  for(const m of mobs)if(m.boss&&Math.random()<.4*k)pts.push({x:m.x+R(-30,30),y:m.y-R(0,20),vx:R(-10,10),vy:R(-60,-30),gr:0,l:R(.5,1),c:'#ff6a2a',s:3,glow:1})}
 const PF={n:0,t:0,hi:0};function loop(){const t=now();PB=0;GX=P&&P.gfx&&!LQ?1:0;{const fd=t-lt;PF.n++;PF.t+=fd;if(PF.t>2500){const fps=PF.n*1000/PF.t;PF.n=0;PF.t=0;const cap=Math.min(2,devicePixelRatio||1),curq=QDPR||cap;if(fps<47&&curq>1){QDPR=Math.max(1,curq-.25);rs();PF.hi=0}else if(fps<42&&curq<=1&&!LQ){if(++LQn>=2){LQ=true;LQn=0;pts=[]}}else if(LQ&&fps>57){if(++LQn>=3){LQ=false;LQn=0}}else if(fps>58.5&&curq<cap){if(++PF.hi>=3){QDPR=Math.min(cap,curq+.25);rs();PF.hi=0}}else PF.hi=0;window.__fps=fps;window.__q=QDPR||cap}}let dt=Math.min(.05,(t-lt)/1000);lt=t;updCam(Math.min(.05,dt));if(hstop>0){hstop-=dt;dt=dt*.08}if(!$('ttl').classList.contains('hide')){}else upd(dt);if(hudQ)hudNow();draw();requestAnimationFrame(loop)}
 enter(P.zone||0);hud();
-if(P.kills===0){log('에테르 사가에 온 걸 환영한다, 모험가!','#ffe08a');log('상인에게 물약을 사고 차원의 돌로 바람 초원에 가자','#ffe08a')}else log('다시 돌아왔군, 모험가. Lv '+P.lv,'#ffe08a');
-$('who').textContent=P.kills?('Lv '+P.lv+' '+(P.nick||'모험가')+' · '+ZONES[P.zone||0].n):'새로운 모험가';$('go').textContent=P.kills?'이어하기':'모험 시작';$('go').onclick=()=>{$('ttl').classList.add('hide');if(P.snd)ac();setTimeout(()=>sfx('tp'),50);if(!P.cls&&!P.kills)openCls(true);else if(!offlineCheck()&&(!P.att||P.att.d!==today()))openRw('att')};
+if(P.kills===0){log('픽셀 히어로즈에 온 걸 환영한다, 모험가!','#ffe08a');log('상인에게 물약을 사고 차원의 돌로 바람 초원에 가자','#ffe08a')}else log('다시 돌아왔군, 모험가. Lv '+P.lv,'#ffe08a');
+$('who').textContent=P.kills?('Lv '+P.lv+' '+(P.nick||'모험가')+' · '+ZONES[P.zone||0].n):'새로운 모험가';$('go').textContent=P.kills?'이어하기':'모험 시작';$('go').onclick=()=>{$('ttl').classList.add('hide');sessMark(true);if(!$('go').ev){$('go').ev=1;gasEv('start')}if(P.snd)ac();setTimeout(()=>sfx('tp'),50);if(!P.cls&&!P.kills)openCls(true);else if(!offlineCheck()&&(!P.att||P.att.d!==today()))openRw('att')};
 requestAnimationFrame(loop);
 }
 </script></body></html>
